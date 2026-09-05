@@ -1,7 +1,6 @@
 import { Component, signal } from '@angular/core';
 //se volessi TUTTO STANDALONE
 // 1. devo importare anche IL COMPONENTE FIGLIO IN CIMA AL FILE 
-import { UsersComponent } from './users/users.component';
 
 @Component({
   selector: 'app-root',
