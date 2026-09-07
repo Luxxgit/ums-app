@@ -9,20 +9,29 @@
       <th scope="col">Province</th>
     </tr>
   </thead>
-  <tbody>
+  <tbody><!-- crea una riga per ogni utente che si trova in questo array: crea una tr per ogni user dell'elenco in users  -->
+    <!--<tr  *ngFor="let user of users"--> <!-- per ogni user dell'array Users fai questa cosa || NGFOR ORMAI è DEPRECATO, USO LO STANDARD NOUVO @FOR-->
+    @for (user of users; track user.fiscalCode; let i = $index) {
     <tr>
+      <td>{{i + 1}}</td>
+      <td>{{user.name}}</td>
+      <td>{{user.lastName}}</td>
+      <td>{{user.fiscalCode}}</td>
+      <td>{{user.phone}}</td>
+      <td>{{user.province}}</td>
+      <td>{{user.email}}</td>
+    </tr>
+    }
+    <!--<tr>
       <td>Mario</td>
       <td>Rossi</td>
       <td>MRARSS77H13H501Z</td>
       <td>0551234567</td>
       <td>Firenze</td>
-    </tr>
-    <tr>
-      <td>Mario</td>
-      <td>Rossi</td>
-      <td>MRARSS77H13H501Z</td>
-      <td>0551234567</td>
-      <td>Firenze</td>
-    </tr>
+    </tr>-->
+    <!--- VOGLIO PRENDERE I DATI DA USERS-LIST.TS E INIETTARLI ITERATI QUI CRANDO LE DIVERSE COLONNE E RIGHE 
+    1) IL PRIMO MODO è USANDO LA DIRETTIVA DI ANGULAR ngFor
+    una direttiva di Angular è come un attributo che possiamo  applicare a un elemento e questo attributo modifica questo elemento 
+    in qualche modo!! -->
   </tbody>
 </table>
