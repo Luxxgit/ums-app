@@ -34,5 +34,10 @@ export class UsersListComponent implements OnInit {
     ///// => iniettiamo quindi il servizio nel costruttore ()
   }*/
 
-  deleteUser(user:User):void {alert (user.email)};
+  //deleteUser(user:User):void {alert (user.email)}; PROVO A VEDERE SE FUNZIONA IL CLICK SUL PULSANTE DELETE/
+  //////////////// SE CANCELLO L'UTENTE ATTRAVERSO QUESTO COMPONENTE, NON MODIFICANDO ARRAY DI SERVICE CHE è INIETTATO,
+  // A OGNI AGGIORNAM PAGINA L'UTENTE RICOMPARE !!!!!!!
+  deleteUser(user:User) {
+    this.users = this.users.filter (ele => ele.fiscalCode !== user.fiscalCode);
+  }
 }
