@@ -9,6 +9,7 @@
       <th scope="col">Phone</th>
       <th scope="col">Province</th>
       <th scope="col">Email</th>
+      <th>&nbsp;</th>
     </tr>
   </thead>
   <tbody><!-- crea una riga per ogni utente che si trova in questo array: crea una tr per ogni user dell'elenco in users  -->
@@ -18,7 +19,6 @@
        il padre che sta passando un valore al componente figlio . Ma per ricevere un valore devo DICHIARARE CHE RICEVO QUEL VALORE IN INGRESSO 
        LO FACCIO UTILIZZANDO UN DECORATORE -- vado in class UserComponent -->
        <!-- ti passerò questo attributo [user] con questo valore user (o userdata)-->
-
       <!--<app-user [user]= "singleUser" [counter]="i+1"></app-user> -- NOTA: PER PROSEGUIRE ESERCIZIO CON PULSANTE DELATE ETC ELIMINO QUESTO COLLEGAMENTO
       CON COMPOENENTE FIGLIO E RIPRISTINO VECCHIO ELENCO DI TD IN TR DIRETTAMENTE QUI E NON PIOU IN USER.COMPONENT.TS-->
 
@@ -30,6 +30,8 @@
         <td>{{singleUser.phone}}</td>
         <td>{{singleUser.province}}</td>
         <td>{{singleUser.email}}</td>
+        <td><button (click)="deleteUser(singleUser)" class="delete-button">DELETE</button></td>
+       
       </tr>
 
     }

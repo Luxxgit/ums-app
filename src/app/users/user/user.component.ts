@@ -9,7 +9,7 @@ import { User } from '../user-service';
 })
 export class UserComponent { //il decoratore Input va importato da angular/core su --> dovrebbe fare in automatico quando digito
     @Input() user!: User;
-    @Input({required: true,
+    @Input({required: false,
             alias:  'count',
             transform: (v:number) => v+1
     }) counter: number = 0; // Riceve l'indice dal ciclo del padre

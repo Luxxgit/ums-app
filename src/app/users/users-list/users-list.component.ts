@@ -37,7 +37,13 @@ export class UsersListComponent implements OnInit {
   //deleteUser(user:User):void {alert (user.email)}; PROVO A VEDERE SE FUNZIONA IL CLICK SUL PULSANTE DELETE/
   //////////////// SE CANCELLO L'UTENTE ATTRAVERSO QUESTO COMPONENTE, NON MODIFICANDO ARRAY DI SERVICE CHE è INIETTATO,
   // A OGNI AGGIORNAM PAGINA L'UTENTE RICOMPARE !!!!!!!
-  deleteUser(user:User) {
+  //!!!!!!!!!!!!!!!!!!!!!!! SPOSTO LA CANCELLAZIONE NEL SERVIZIO, COSI CHE SIA PERMANENTE E NON SI ANNULLI A OGNI REFRESH DI PAGINA !!!!!!!!!!!!!!!!!!!!!!!
+  /*deleteUser(user:User) {
     this.users = this.users.filter (ele => ele.fiscalCode !== user.fiscalCode);
+  }*/ 
+
+  deleteUser(user:User) {
+    this.userService.deleteUser(user); // Cancella nel servizio
+    this.users = this.userService.getUser(); // Aggiorna la vista locale
   }
 }

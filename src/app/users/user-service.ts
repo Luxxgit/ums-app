@@ -40,6 +40,11 @@ export class UserService {
       // AL CONSTRUCTOR della class  UsersListComponent 
       console.log('user service created')
     }
+    ////////////// METTENDO QUI IL DELETE FACCIO IN MODO CHE SI AGGIORNI L'ARRAY ORIGINARIO DELLA CLASSE/SERVIZIO CHE POI è INSTANZIATO A OGNI REFRESH!!!
+    /////////////  COSI AVRÒ UNA CANCELLAZIONE PERMANENTE PER LA DURATA DELLA SESSIONE DI NAVIGAZIONE!!
+    deleteUser(user:User) {
+    this.users = this.users.filter (ele => ele.fiscalCode !== user.fiscalCode);
+    }
 }
 
 // 1) porto i dati da users-list.ts qui dentro, anche l'interfaccia
