@@ -13,12 +13,24 @@
   </thead>
   <tbody><!-- crea una riga per ogni utente che si trova in questo array: crea una tr per ogni user dell'elenco in users  -->
     <!--<tr  *ngFor="let user of users"--> <!-- per ogni user dell'array Users fai questa cosa || NGFOR ORMAI è DEPRECATO, USO LO STANDARD NOUVO @FOR-->
-    @for (singoloUtente of users; track singoloUtente.fiscalCode; let i = $index) {
+    @for (singleUser of users; track singleUser.fiscalCode; let i = $index) {
       <!-- mettiamo binding: legando l'attributo o proprietà del componente user che ha prefisso app col valore user. One way data binding
        il padre che sta passando un valore al componente figlio . Ma per ricevere un valore devo DICHIARARE CHE RICEVO QUEL VALORE IN INGRESSO 
        LO FACCIO UTILIZZANDO UN DECORATORE -- vado in class UserComponent -->
        <!-- ti passerò questo attributo [user] con questo valore user (o userdata)-->
-      <app-user [user]= "singoloUtente" [count]="i"></app-user>
+
+      <!--<app-user [user]= "singleUser" [counter]="i+1"></app-user> -- NOTA: PER PROSEGUIRE ESERCIZIO CON PULSANTE DELATE ETC ELIMINO QUESTO COLLEGAMENTO
+      CON COMPOENENTE FIGLIO E RIPRISTINO VECCHIO ELENCO DI TD IN TR DIRETTAMENTE QUI E NON PIOU IN USER.COMPONENT.TS-->
+
+      <tr>
+        <td>{{i}}</td>
+        <td>{{singleUser.name}}</td>
+        <td>{{singleUser.lastName}}</td>
+        <td>{{singleUser.fiscalCode}}</td>
+        <td>{{singleUser.phone}}</td>
+        <td>{{singleUser.province}}</td>
+        <td>{{singleUser.email}}</td>
+      </tr>
 
     }
     <!--<tr>
