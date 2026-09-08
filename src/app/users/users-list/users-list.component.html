@@ -2,25 +2,24 @@
 <table class="table">
   <thead>
     <tr>
+      <th scope="col"></th>
       <th scope="col">Name</th>
       <th scope="col">Last Name</th>
       <th scope="col">Fiscal Code</th>
       <th scope="col">Phone</th>
       <th scope="col">Province</th>
+      <th scope="col">Email</th>
     </tr>
   </thead>
   <tbody><!-- crea una riga per ogni utente che si trova in questo array: crea una tr per ogni user dell'elenco in users  -->
     <!--<tr  *ngFor="let user of users"--> <!-- per ogni user dell'array Users fai questa cosa || NGFOR ORMAI è DEPRECATO, USO LO STANDARD NOUVO @FOR-->
-    @for (user of users; track user.fiscalCode; let i = $index) {
-    <tr>
-      <td>{{i + 1}}</td>
-      <td>{{user.name}}</td>
-      <td>{{user.lastName}}</td>
-      <td>{{user.fiscalCode}}</td>
-      <td>{{user.phone}}</td>
-      <td>{{user.province}}</td>
-      <td>{{user.email}}</td>
-    </tr>
+    @for (singoloUtente of users; track singoloUtente.fiscalCode; let i = $index) {
+      <!-- mettiamo binding: legando l'attributo o proprietà del componente user che ha prefisso app col valore user. One way data binding
+       il padre che sta passando un valore al componente figlio . Ma per ricevere un valore devo DICHIARARE CHE RICEVO QUEL VALORE IN INGRESSO 
+       LO FACCIO UTILIZZANDO UN DECORATORE -- vado in class UserComponent -->
+       <!-- ti passerò questo attributo [user] con questo valore user (o userdata)-->
+      <app-user [user]= "singoloUtente" [count]="i"></app-user>
+
     }
     <!--<tr>
       <td>Mario</td>

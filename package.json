@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:ums": "node dist/ums/server/server.mjs"
+    "serve:ssr:ums": "node dist/ums/server/server.mjs",
+    "g:c": "ng g c --type=component",
+    "g:s": "ng g s --type=service"
+    
   },
   "private": true,
   "packageManager": "npm@11.16.0",

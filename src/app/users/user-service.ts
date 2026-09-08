@@ -9,9 +9,11 @@ export interface User {
   email: string;
 }
 
-@Injectable({
-  providedIn: 'root' //servizio globale, se legato solo in componente togliere root.
-})
+@Injectable(
+  {providedIn: 'root'}
+  //servizio globale, se legato solo in componente togliere provideIn: 'root' MA IN TAL CASO METTERE providers: [UserService], NEL  @COMPONENT !! VEDI FILE user-list.ts
+ 
+)
 export class UserService {
     
   users: User[] = [
@@ -31,9 +33,13 @@ export class UserService {
     // + AGGIUNGIAMO UN METODO 
     getUser(): User [] 
     {
-        return this.users;
+      return this.users;
     }
-        constructor() { }
+    constructor() {
+      // METTO UN CONSOLE.LOG per verificare CHE ANGULAR HA CREATO AUTONOMAMENTE UNA ISTANZA DI UserService quando PASSIAMO COME PARAMETRO 
+      // AL CONSTRUCTOR della class  UsersListComponent 
+      console.log('user service created')
+    }
 }
 
 // 1) porto i dati da users-list.ts qui dentro, anche l'interfaccia
