@@ -17,22 +17,13 @@ import { User , UserService } from '../user-service'; // importiamo anche UserSe
 export class UsersListComponent implements OnInit {
   // array di dati nome, cognome, telefono, provincia etc  e interface User {} trasferiti in users.ts (users-service.ts)
   // MA DEVO RIMETTERE LA PPROPRIETA' Users perche se no da errore in template suers-list.html + costruttore
-  users: User []  = [];
-  private userService: UserService;
+  users: User []  = []; 
+  /* TOLGO PERCHè METTO SINTASSI PARAMETER PROPERTIES: private userService: UserService;*/
   /* stai dicendo a TypeScript semplicemente:
    "La variabile userService deve contenere un oggetto istanziato dalla classe UserService."
    Questo definisce solo il tipo e dice a TypeScript quali proprietà e metodi ci si aspetta che quell'oggetto abbia.
-   */
-  constructor (userService: UserService) {
-    this.userService = userService;
-    //qui sotto funziona, ma se volessimo cambiare il servizio qui sotto, dovremmo modificare anche questo componente 
-    // e tutti quelli dove abbiamo creato una istanzad di UserService:
-    /*const service = new UserService();
-    this.users = service.getUser();*/
-
-    //this.users = this.userService.getUser(); LO SPOSTO IN NGONINIT()
-    console.log('called the constructor - creata instanza');
-  }
+  */// SINTASSI PARAMETER PROPERTIES: 
+  constructor (private userService: UserService){}
   ngOnInit () {
     console.log('view inizialized -- NGONIT()')
     this.users = this.userService.getUser();
@@ -42,4 +33,6 @@ export class UsersListComponent implements OnInit {
     return user.email;
     ///// => iniettiamo quindi il servizio nel costruttore ()
   }*/
+
+  deleteUser(user:User):void {alert (user.email)};
 }
