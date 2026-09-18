@@ -40,6 +40,9 @@
             "styles": [
               "src/styles.css"
             ],
+            "scripts": [
+              "public/custom.js"
+            ],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
