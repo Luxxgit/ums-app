@@ -1,8 +1,15 @@
-<h1>User Management System</h1>
-<!-- similmente al (click), anche per eventi custom metto tra tonde // devo poi implementare la funzione onDeleteUser() in app.ts 
- NOTA: QUANDO ASCOLTIAMO UN EVENTO, ES. QUI userDeleted, Angular automaticamente passerà al listener un evento $even,
- ovvero quello che viene passato nell'evento, qui sarà un utente quindi, vedi .emit(user)-->
-<app-users-list  [users] = 'users' (userDeleted) = "onDeleteUser($event)" ></app-users-list>
+<header>
+    <app-navbar></app-navbar>
+</header>
+<!-- Begin page content -->
+<main class="flex-shrink-0">
+    <div class="container">
+        <h1>User Management System</h1>
+        <!-- similmente al (click), anche per eventi custom metto tra tonde // devo poi implementare la funzione onDeleteUser() in app.ts 
+        NOTA: QUANDO ASCOLTIAMO UN EVENTO, ES. QUI userDeleted, Angular automaticamente passerà al listener un evento $even,
+        ovvero quello che viene passato nell'evento, qui sarà un utente quindi, vedi .emit(user)-->
+        <app-users-list  [users] = 'users' (userDeleted) = "onDeleteUser($event)" ></app-users-list>
+    </div>
+</main>
 <app-theme-toggler></app-theme-toggler>
-<app-navbar></app-navbar>
 <app-footer></app-footer>
