@@ -8,14 +8,10 @@ export interface User {
   province: string;
   email: string;
 }
-
 @Injectable(
-  {providedIn: 'root'}
-  //servizio globale, se legato solo in componente togliere provideIn: 'root' MA IN TAL CASO METTERE providers: [UserService], NEL  @COMPONENT !! VEDI FILE user-list.ts
- 
+  {providedIn: 'root'} 
 )
 export class UserService {
-    
   users: User[] = [
     { name: "Mario", lastName: "Rossi", fiscalCode: "RSSMRA80A01H501U", phone: "1234567890", province: "Roma", email: "mario.rossi@example.com" },
     { name: "Luigi", lastName: "Bianchi", fiscalCode: "BNCLGU80A01H501V", phone: "0987654321", province: "Milano", email: "luigi.bianchi@example.com" },
@@ -29,22 +25,14 @@ export class UserService {
     { name: "Simone", lastName: "Arancio", fiscalCode: "ARNSMN80A01H501M", phone: "9012345678", province: "Catania", email: "simone.arancio@example.com" },
     { name: "Chiara", lastName: "Azzurra", fiscalCode: "AZZCHR80A01H501R", phone: "0123456789", province: "Bari", email: "chiara.azzurra@example.com" }
   ];
-
-    // + AGGIUNGIAMO UN METODO 
     getUser(): User [] 
     {
       return this.users;
     }
     constructor() {
-      // METTO UN CONSOLE.LOG per verificare CHE ANGULAR HA CREATO AUTONOMAMENTE UNA ISTANZA DI UserService quando PASSIAMO COME PARAMETRO 
-      // AL CONSTRUCTOR della class  UsersListComponent 
       console.log('user service created')
     }
-    ////////////// METTENDO QUI IL DELETE FACCIO IN MODO CHE SI AGGIORNI L'ARRAY ORIGINARIO DELLA CLASSE/SERVIZIO CHE POI è INSTANZIATO A OGNI REFRESH!!!
-    /////////////  COSI AVRÒ UNA CANCELLAZIONE PERMANENTE PER LA DURATA DELLA SESSIONE DI NAVIGAZIONE!!
     deleteUser(user:User) {
     this.users = this.users.filter (ele => ele.fiscalCode !== user.fiscalCode);
     }
 }
-
-// 1) porto i dati da users-list.ts qui dentro, anche l'interfaccia

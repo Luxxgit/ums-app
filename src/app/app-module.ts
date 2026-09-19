@@ -12,7 +12,7 @@ import { FooterComponent } from './footer/footer.component';
 @NgModule({
   declarations: [
     // I componenti tradizionali vanno qui //
-    App, // COMMENTO SE ANCHE APP è STANDALONE
+    App,
     ThemeTogglerComponent,
     NavbarComponent,
     FooterComponent,
@@ -21,24 +21,12 @@ import { FooterComponent } from './footer/footer.component';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    //App,           // <-- Componente Standalone
-    //UsersComponent // <-- Componente Standalone
     UsersModule,
+    //UsersComponent // <-- Componente Standalone
   ],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
   bootstrap: [App],
-  //bootstrap: [App]  se passo da NgModule e App è standalone in imports NON POSSO COMUNQUE mettere in array NgModule un componente standalone: devo mettere in riga sotto
 })
 export class AppModule {
-  // Questo metodo dice ad AppModule di avviare il componente Standalone 'App'
-  //ngDoBootstrap(appRef: ApplicationRef) {
-  // appRef.bootstrap(App);
-  //}
+ 
 }
-
-// !!!!!!!!!!!!!!!!!!!  ATTENZIONE CHE SE DISATTIVO TUTTO QUI, DEVO SISTEMARE ANCHE IL FILE MAIN.TS PER DIRGLI CHE ANGULAR AVVII L'APP
-// PARTENDO DIRETTAMENTE DAL COMPONENTE APP, IGNORANDO DEL TUTTO IL FILE APPMODULE.TS !!!!!!!!!!!!!!!!!!!
-
-/// ALTRIMENTI SE VOGLIO CHE SIA TUTTO STANDALONE MA FARLO COMUNQUE GESTIRE DA NGMODULE PERCHè IL PROGETTO ERA PARTITO NON STANDALONE
-// SPOSTO SOLO I COMPONENTI DA "DECLARATIONS" A "IMPORTS"
-//

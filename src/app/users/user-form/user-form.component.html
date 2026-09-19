@@ -1,0 +1,37 @@
+<!--una volta fatto import in user-form.component.ts, qui posso avere disponibili i dati utenti ricevuti nel template app.html dal tag app-user-form
+la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'oggetto nella sua rappresentazione JSON -->
+<p>
+    {{user | json}}
+</p>
+
+<form>
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" id="name" name="name" class="form-control" placeholder="User name">
+    </div>
+    <div class="mb-3">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input type="text" id="lastName" name="lastName" class="form-control" placeholder="User name">
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" name="email" class="form-control" placeholder="johndoe@gmail.com">
+    </div>
+    <div class="mb-3">
+        <label for="fiscalCode" class="form-label">Fiscal Code</label>
+        <input type="text" id="fiscalCode" name="fiscalCode" class="form-control" placeholder="Fiscal code">
+    </div>
+    <div class="mb-3">
+        <label for="lastName" class="form-label">Phone</label>
+        <input type="phone" id="phone" name="phone" class="form-control" placeholder="phone">
+    </div>
+    <div class="mb-3">
+        <label for="province" class="form-label">Phone</label>
+        <input type="text" id="province" name="province" class="form-control" placeholder="phone">
+    </div>
+
+    <div class="mb-3 text-center">
+        <button type="submit" class="btn btn-primary me-2">Submit</button>
+        <button type="reset" class="btn btn-secondary ms-2">Reset</button>
+    </div>
+</form>

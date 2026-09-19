@@ -3,12 +3,22 @@
 </header>
 <!-- Begin page content -->
 <main class="flex-shrink-0">
-    <div class="container">
-        <h1>User Management System</h1>
-        <!-- similmente al (click), anche per eventi custom metto tra tonde // devo poi implementare la funzione onDeleteUser() in app.ts 
-        NOTA: QUANDO ASCOLTIAMO UN EVENTO, ES. QUI userDeleted, Angular automaticamente passerà al listener un evento $even,
-        ovvero quello che viene passato nell'evento, qui sarà un utente quindi, vedi .emit(user)-->
-        <app-users-list  [users] = 'users' (userDeleted) = "onDeleteUser($event)"  (userToBeUpdated) = "showUserForm($event)" ></app-users-list>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 col-xl-{{userCols()}}">
+                <h1>{{title()}}</h1>
+                <app-users-list  [users] = 'users' (userDeleted) = "onDeleteUser($event)" 
+                (userToBeUpdated) = "showUserForm($event)" ></app-users-list>
+            </div>
+            @if (selectedUser) {
+            <div class="col-12 col-xl-{{formCols()}}">
+                <h2>User Form</h2>
+                <!--devo fare in modo che quando clicco sul pulsante di updateUser mi mostri i dati dell'utente, per farci qualcosa: [user] = "selectedUser"
+                Ricorda di fare @Input in user-form.component.ts!!!-->
+                <app-user-form [user] = "selectedUser" ></app-user-form>
+            </div>
+            }
+        </div>
     </div>
 </main>
 <app-theme-toggler></app-theme-toggler>
