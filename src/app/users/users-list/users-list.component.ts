@@ -20,6 +20,7 @@ export class UsersListComponent implements OnInit {
   //users: User []  = [];   // quini qui sotto RICEVEREMO ELENCO UTENTI
   @Input () users: User[] = [];
   @Output () userDeleted = new EventEmitter<User>();
+  @Output () userToBeUpdated = new EventEmitter<User>();
   /* TOLGO PERCHè METTO SINTASSI PARAMETER PROPERTIES: private userService: UserService;*/
   /* stai dicendo a TypeScript semplicemente:
    "La variabile userService deve contenere un oggetto istanziato dalla classe UserService."
@@ -61,5 +62,8 @@ export class UsersListComponent implements OnInit {
 
   deleteUser(user: User):void {
     this.userDeleted.emit(user); // ok cosi emettiamo l'evento e l'ascoltatore sarebbe il componente padre ovvero app, quindi vado in app.html
+  }
+  updateUser(user: User): void {
+    this.userToBeUpdated.emit(user);
   }
 }

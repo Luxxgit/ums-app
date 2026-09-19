@@ -25,5 +25,6 @@ export class App {
     this.userService.deleteUser(user) ;//per avere userService qui lo devo iniettare qui sopra CON INJECT PER INIETTARE UN SERVIZIO
     this.users = this.userService.getUser();
   }
+  showUserForm(user:User):void{}
 }
 // 4. A QUESTO PUNTO SE SCRIVO <app-users></app-users> in app.html lo posso vedree a schermo!
