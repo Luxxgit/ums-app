@@ -30,7 +30,7 @@ export class UserService {
       return this.users;
     }
     constructor() {
-      console.log('user service created')
+      //console.log('user service created')
     }
     deleteUser(user:User) {
     this.users = this.users.filter (ele => ele.fiscalCode !== user.fiscalCode);

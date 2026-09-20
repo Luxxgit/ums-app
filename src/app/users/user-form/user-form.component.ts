@@ -9,5 +9,6 @@ import { User } from '../user-service';
 })
 export class UserFormComponent { //ricordati di importare sia Input che Interface User!!!
   // cosi quando in app.html ricevo userUpdate in user-form.component.html avrò accesso ai dati dell'utente!!!
-  @Input() user: User | null = null; 
+  //@Input() user: User | null = null; 
+  @Input() user: Partial<User> = {};
 }

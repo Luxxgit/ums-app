@@ -6,10 +6,11 @@ import { UsersListComponent } from './users-list/users-list.component';
 
 import { UserComponent } from './user/user.component';
 import { UserFormComponent } from './user-form/user-form.component'; 
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [UsersListComponent, UserComponent, UserFormComponent], 
-  imports: [CommonModule, UsersRoutingModule], 
+  imports: [CommonModule, UsersRoutingModule, FormsModule], 
   exports: [UsersListComponent, UserFormComponent], 
 })
 export class UsersModule {}

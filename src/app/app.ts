@@ -1,5 +1,6 @@
 import { Component, signal, inject } from '@angular/core';
 import { User, UserService } from './users/user-service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +18,7 @@ export class App {
   userService = inject (UserService) //o inietto in costruttore Dependency Injection
 
   users = this.userService.getUser();
-  onDeleteUser(user: User):void {
+  onDeleteUser(user:User):void {
     this.userService.deleteUser(user) ;
     this.users = this.userService.getUser();
   }

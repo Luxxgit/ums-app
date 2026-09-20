@@ -1,6 +1,6 @@
 import { Component , EventEmitter, OnInit, Output, Input} from '@angular/core';
-import { User , UserService } from '../user-service'; // importiamo anche UserService
-import { UserFormComponent } from '../user-form/user-form.component';
+import { User } from '../user-service';
+
 @Component({ 
   selector: 'app-users-list',
   standalone: false,

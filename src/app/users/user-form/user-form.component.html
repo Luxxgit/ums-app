@@ -1,9 +1,7 @@
 <!--una volta fatto import in user-form.component.ts, qui posso avere disponibili i dati utenti ricevuti nel template app.html dal tag app-user-form
-la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'oggetto nella sua rappresentazione JSON -->
-<p>
-    {{user | json}}
-</p>
-
+la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'oggetto nella sua rappresentazione JSON 
+<p>{{user | json}}</p>-->
+<!--if@ (user) { metto Partial<user> in componente-->
 <form>
     <div class="mb-3">
         <label for="name" class="form-label">Name</label>
@@ -11,7 +9,7 @@ la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'og
     </div>
     <div class="mb-3">
         <label for="lastName" class="form-label">Last Name</label>
-        <input type="text" id="lastName" name="lastName" class="form-control" placeholder="User name">
+        <input type="text" [(ngModel)]="user.name"  id="lastName" name="lastName" class="form-control" placeholder="User name">
     </div>
     <div class="mb-3">
         <label for="email" class="form-label">Email</label>
@@ -35,3 +33,4 @@ la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'og
         <button type="reset" class="btn btn-secondary ms-2">Reset</button>
     </div>
 </form>
+<!--}-->
