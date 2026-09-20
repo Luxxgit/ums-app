@@ -24,7 +24,7 @@ export class App {
   }
   showUserForm(user:User):void{
     //alert('evento showUserForm funziona!');
-    this.selectedUser = user;
+    this.selectedUser = {...user};
     this.userCols.set(8);
     this.formCols.set(4);
   }

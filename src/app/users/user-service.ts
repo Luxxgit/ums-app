@@ -35,4 +35,14 @@ export class UserService {
     deleteUser(user:User) {
     this.users = this.users.filter (ele => ele.fiscalCode !== user.fiscalCode);
     }
+    updateUser(user:User): boolean {
+      //findIndex() è un metodo standard degli Array in JavaScript che serve a cercare la posizione (l'indice)
+      // del primo elemento che soddisfa una determinata condizione.
+    const idx = this.users.findIndex(ele => ele.fiscalCode === user.fiscalCode);
+    if (idx === -1) {
+      return false
+    }
+    this.users[idx] = {...user};
+    return true;
+    }
 }
