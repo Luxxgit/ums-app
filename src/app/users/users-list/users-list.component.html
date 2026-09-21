@@ -23,11 +23,13 @@
         <td>{{singleUser.email}}</td>
         <td>
           <div class="d-flex gap-1 justify-content-center align-items-center">
+            <!-- se metto direttiva routerLink tolgo ovviamente l'evento al click (click)="updateUser(singleUser)"--> 
+            <!-- attenta che il BUTTON non va bene, va trasformato in <a> per contenere il link!! -->
+            <a [routerLink]="['/users', singleUser.id]" class="btn btn-primary">
+              <i class="bi bi-pen"></i>
+            </a>
             <button (click)="deleteUser(singleUser)"  class="btn btn-danger">
               <i class="bi bi-trash3"></i>
-            </button>
-            <button (click)="updateUser(singleUser)" class="btn btn-primary">
-              <i class="bi bi-pen"></i>
             </button>
           </div>
         </td>
