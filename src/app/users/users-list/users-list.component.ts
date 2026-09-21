@@ -1,5 +1,6 @@
-import { Component , EventEmitter, OnInit, Output, Input} from '@angular/core';
-import { User } from '../user-service';
+import { Component , EventEmitter, OnInit, Output, Input, inject} from '@angular/core';
+import { User, UserService } from '../user-service';
+import { Router } from '@angular/router';
 
 @Component({ 
   selector: 'app-users-list',
@@ -8,17 +9,29 @@ import { User } from '../user-service';
   templateUrl: './users-list.component.html',
 })
 export class UsersListComponent implements OnInit {
-  @Input () users: User[] = [];
+  //@Input () users: User[] = [];
+  //!!!!!!!!!!!! NOTA: non gestiamo più con Input!  (UsersList aveva bisogno di un elenco di users)
+  //  perchè tolta logica in app.html passando variabile, messo <ROUTER-OUTLET> !!!!
+  // IL COMPONENTE VIENE CARICATO DALL'OUTLET!
+  users: User[] = []; 
   @Output () userDeleted = new EventEmitter<User>();
-  @Output () userToBeUpdated = new EventEmitter<User>();
-
+  // TOLGO QUANDO GESTISCO CON ROTTE: @Output () userToBeUpdated = new EventEmitter<User>();
+  // INIETTO IL NAVIGATORE
+  router= inject (Router);
+  // INIETTO IL SERVIZIO
+  userService = inject(UserService); 
+  // carichiamo i dati dopo Router-Outlet aggiunto --> 
+  // quando la vista è pronta dobbiamo popolare l'arry users
   ngOnInit () {
-    console.log('view inizialized -- NGONIT()')
+    //console.log('view inizialized -- NGONIT()')
+    this.users = this.userService.getUser();
   }
   deleteUser(user: User):void {
     this.userDeleted.emit(user); // ok cosi emettiamo l'evento e l'ascoltatore sarebbe il componente padre ovvero app, quindi vado in app.html
   }
   updateUser(user: User): void {
-    this.userToBeUpdated.emit(user);
+    // UNA VOLTA CHE METTIAMO LE ROTTE, NON C'è PIU BISONGNO DI EMETTERE L'EVENTO CHE VADA AL PADRE (app.html --> <app-users-list)
+    // NOT ANYMORE: this.userToBeUpdated.emit(user);
+    this.router.navigate(['users', user.id])
   }
 }

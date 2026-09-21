@@ -5,20 +5,23 @@
 <main class="flex-shrink-0">
     <div class="container-fluid">
         <div class="row">
+            <div class="col-12">
+            <router-outlet></router-outlet><!-- punto d'ingresso per i componenti che gli diciamo di mostrare -->
+            <!-- LOGICA VECCHIA CON PASSAGGIO VARIABILI DAL PADRE AL FIGLIO users-list.component.ts con @Input in componente figlio 
             <div class="col-12 col-xl-{{userCols()}}">
                 <h1>{{title()}}</h1>
                 <app-users-list  [users] = 'users' (userDeleted) = "onDeleteUser($event)" 
                 (userToBeUpdated) = "showUserForm($event)" ></app-users-list>
-            </div>
+            </div>-->
             <!--<p>Nome in memoria: {{ users[2]?.name }}</p>-->
-            @if (selectedUser) {
+            <!--@if (selectedUser) {
             <div class="col-12 col-xl-{{formCols()}}">
                 <h2>User Form</h2>
-                <!--devo fare in modo che quando clicco sul pulsante di updateUser mi mostri i dati dell'utente, per farci qualcosa: [user] = "selectedUser"
-                Ricorda di fare @Input in user-form.component.ts!!!-->
                 <app-user-form (updateUser)="onUpdateUser($event)" [user] = "selectedUser" ></app-user-form>
             </div>
             }
+            -->
+            </div>
         </div>
     </div>
 </main>

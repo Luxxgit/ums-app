@@ -13,9 +13,10 @@ export class App {
   protected userCols = signal(12);
   protected formCols = signal(0);
   selectedUser: User | null = null;
+  ///////////// da cancellare poi, faccio fare a app.html con iniezione di ROUTER-OUTLET/////////////////////////
   userService = inject (UserService) //o inietto in costruttore Dependency Injection
   users = this.userService.getUser();
-
+  ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
   onDeleteUser(user:User):void {
     this.userService.deleteUser(user) ;
     this.users = this.userService.getUser();
