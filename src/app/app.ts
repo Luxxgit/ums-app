@@ -1,6 +1,5 @@
 import { Component, signal, inject } from '@angular/core';
 import { User, UserService } from './users/user-service';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -14,18 +13,25 @@ export class App {
   protected userCols = signal(12);
   protected formCols = signal(0);
   selectedUser: User | null = null;
-
   userService = inject (UserService) //o inietto in costruttore Dependency Injection
-
   users = this.userService.getUser();
+
   onDeleteUser(user:User):void {
     this.userService.deleteUser(user) ;
     this.users = this.userService.getUser();
   }
   showUserForm(user:User):void{
     //alert('evento showUserForm funziona!');
-    this.selectedUser = {...user};
+    this.selectedUser = {...user};// Object.assign({}, user)
     this.userCols.set(8);
     this.formCols.set(4);
+  }
+  onUpdateUser(user:User) {
+    this.userService.updateUser(user);
+    this.users = [...this.userService.getUser()];
+    this.selectedUser = null;
+    this.userCols.set(12);
+    this.formCols.set(0);
+
   }
 }

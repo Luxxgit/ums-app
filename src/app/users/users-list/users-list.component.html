@@ -12,9 +12,9 @@
     </tr>
   </thead>
   <tbody>
-    @for (singleUser of users; track singleUser.fiscalCode; let i = $index) {
+    @for (singleUser of users; track singleUser.fiscalCode) {
       <tr>
-        <td>{{i}}</td>
+        <td>{{singleUser.id}}</td>
         <td>{{singleUser.name}}</td>
         <td>{{singleUser.lastName}}</td>
         <td>{{singleUser.fiscalCode}}</td>

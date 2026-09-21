@@ -2,30 +2,65 @@
 la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'oggetto nella sua rappresentazione JSON 
 <p>{{user | json}}</p>-->
 <!--if@ (user) { metto Partial<user> in componente-->
-<form  #userForm= "ngForm" (ngSubmit)="onSubmitForm(userForm.value)">
+<form  #userForm= "ngForm" (ngSubmit)="onSubmitForm(userForm)">
     <div class="mb-3">
         <label for="name" class="form-label">Name</label>
-        <input type="text" required [(ngModel)]="user.name"  id="name" name="name" class="form-control" placeholder="User name">
+        <input type="text" #nameForm = "ngModel" required [(ngModel)]="user.name"  id="name" name="name" class="form-control"  minlength="4"   placeholder="User name">
+        @if(nameForm.invalid && (nameForm.dirty || nameForm.touched)){
+        <div class="alert alert-danger">
+            <!--{{nameForm.errors | json}}-->
+            @if(nameForm.errors?.['required']){
+            <div>Name is required</div>
+            }
+            @if(nameForm.errors?.['minlength']){
+            <div>Name length must be at least 4 chars</div>
+            }
+        </div>
+        }
     </div>
     <div class="mb-3">
         <label for="lastName" class="form-label">Last Name</label>
-        <input type="text" [(ngModel)]="user.lastName"  id="lastName" name="lastName" class="form-control" placeholder="User name">
+        <input type="text" [(ngModel)]="user.lastName"  id="lastName" name="lastName" class="form-control" placeholder="User surname">
     </div>
     <div class="mb-3">
         <label for="email" class="form-label">Email</label>
-        <input type="email" required [(ngModel)]="user.email" id="email" name="email" class="form-control" placeholder="johndoe@gmail.com">
+        <!-- in email non mettto minlenght ovviam ma direttiva email per verifica email di Angular -->
+        <input type="email" #emailForm = "ngModel" email required [(ngModel)]="user.email" id="email" name="email" class="form-control" placeholder="johndoe@gmail.com">
+        @if(emailForm.invalid && (emailForm.dirty || emailForm.touched)){
+        <div class="alert alert-danger">
+            <!--{{emailForm.errors | json}}-->
+             @if(emailForm.errors?.['required']){
+            <div>Email is required</div>
+            }
+            @if(emailForm.errors?.['email']){
+            <div>Email not valid</div>
+            }
+        </div>
+        }
     </div>
     <div class="mb-3">
         <label for="fiscalCode" class="form-label">Fiscal Code</label>
-        <input type="text" [(ngModel)]="user.fiscalCode" id="fiscalCode" name="fiscalCode" class="form-control" placeholder="Fiscal code">
+        <!-- per il codice fiscale usiamo un Parametro di HTML5 che si chiama PATTERN + regolar expression per codice fiscale italiano -->
+        <input type="text" #fiscalCode="ngModel" [(ngModel)]="user.fiscalCode" pattern="^([A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST]{1}[0-9LMNPQRSTUV]{2}[A-Z]{1}[0-9LMNPQRSTUV]{3}[A-Z]{1})$|([0-9]{11})$" id="fiscalCode" name="fiscalCode" class="form-control" placeholder="Fiscal code">
+         @if(fiscalCode.invalid && (fiscalCode.dirty || fiscalCode.touched)){
+        <div class="alert alert-danger">
+            <!--{{fiscalCode.errors | json}}-->
+            @if(fiscalCode.errors?.['required']){
+            <div>Email is required</div>
+            }
+            @if(fiscalCode.errors?.['pattern']){
+            <div>Fiscal code not valid</div>
+            }
+        </div>
+        }
     </div>
     <div class="mb-3">
         <label for="phone" class="form-label">Phone</label>
-        <input type="phone" [(ngModel)]="user.phone" id="phone" name="phone" class="form-control" placeholder="phone">
+        <input type="phone" [(ngModel)]="user.phone" id="phone" name="phone" class="form-control" placeholder="Phone">
     </div>
     <div class="mb-3">
         <label for="province" class="form-label">Province</label>
-        <input type="text" [(ngModel)]="user.province" id="province" name="province" class="form-control" placeholder="phone">
+        <input type="text" [(ngModel)]="user.province" id="province" name="province" class="form-control" placeholder="Province">
     </div>
 
     <div class="mb-3 text-center">
