@@ -13,8 +13,9 @@ export class UsersListComponent implements OnInit {
   //!!!!!!!!!!!! NOTA: non gestiamo più con Input!  (UsersList aveva bisogno di un elenco di users)
   //  perchè tolta logica in app.html passando variabile, messo <ROUTER-OUTLET> !!!!
   // IL COMPONENTE VIENE CARICATO DALL'OUTLET!
-  users: User[] = []; 
   @Output () userDeleted = new EventEmitter<User>();
+
+  users: User[] = []; 
   // TOLGO QUANDO GESTISCO CON ROTTE: @Output () userToBeUpdated = new EventEmitter<User>();
   // INIETTO IL NAVIGATORE
   router= inject (Router);
@@ -24,14 +25,17 @@ export class UsersListComponent implements OnInit {
   // quando la vista è pronta dobbiamo popolare l'arry users
   ngOnInit () {
     //console.log('view inizialized -- NGONIT()')
-    this.users = this.userService.getUser();
-  }
-  deleteUser(user: User):void {
-    this.userDeleted.emit(user); // ok cosi emettiamo l'evento e l'ascoltatore sarebbe il componente padre ovvero app, quindi vado in app.html
+    this.users = this.userService.getUsers();
   }
   updateUser(user: User): void {
     // UNA VOLTA CHE METTIAMO LE ROTTE, NON C'è PIU BISONGNO DI EMETTERE L'EVENTO CHE VADA AL PADRE (app.html --> <app-users-list)
     // NOT ANYMORE: this.userToBeUpdated.emit(user);
     this.router.navigate(['users', user.id])
   }
+
+    
+  deleteUser(user: User):void {
+    this.userDeleted.emit(user); // ok cosi emettiamo l'evento e l'ascoltatore sarebbe il componente padre ovvero app, quindi vado in app.html
+  }
+
 }

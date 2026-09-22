@@ -15,11 +15,11 @@ export class App {
   selectedUser: User | null = null;
   ///////////// da cancellare poi, faccio fare a app.html con iniezione di ROUTER-OUTLET/////////////////////////
   userService = inject (UserService) //o inietto in costruttore Dependency Injection
-  users = this.userService.getUser();
+  users = this.userService.getUsers();
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
   onDeleteUser(user:User):void {
     this.userService.deleteUser(user) ;
-    this.users = this.userService.getUser();
+    this.users = this.userService.getUsers();
   }
   showUserForm(user:User):void{
     //alert('evento showUserForm funziona!');
@@ -29,7 +29,7 @@ export class App {
   }
   onUpdateUser(user:User) {
     this.userService.updateUser(user);
-    this.users = [...this.userService.getUser()];
+    this.users = [...this.userService.getUsers()];
     this.selectedUser = null;
     this.userCols.set(12);
     this.formCols.set(0);

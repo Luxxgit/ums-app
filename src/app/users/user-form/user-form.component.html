@@ -1,8 +1,9 @@
 <!--una volta fatto import in user-form.component.ts, qui posso avere disponibili i dati utenti ricevuti nel template app.html dal tag app-user-form
 la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'oggetto nella sua rappresentazione JSON 
 <p>{{user | json}}</p>-->
-<!--if@ (user) { metto Partial<user> in componente-->
+<!--@if (user) OPPURE { metto Partial<user> in componente-->
 <form  #userForm= "ngForm" (ngSubmit)="onSubmitForm(userForm)">
+    @if (user) {
     <div class="mb-3">
         <label for="name" class="form-label">Name</label>
         <input type="text" #nameForm = "ngModel" required [(ngModel)]="user.name"  id="name" name="name" class="form-control"  minlength="4"   placeholder="User name">
@@ -62,10 +63,15 @@ la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'og
         <label for="province" class="form-label">Province</label>
         <input type="text" [(ngModel)]="user.province" id="province" name="province" class="form-control" placeholder="Province">
     </div>
+}
 
+@else {
+    <div class="alert alert-danger">User not found</div>
+}
     <div class="mb-3 text-center">
-        <button type="submit" [disabled]="!userForm.valid" class="btn btn-primary me-2">Submit</button>
+        <a [routerLink]="['/users']" class="btn btn-info">Back to users list</a> <!--aggiunto bottone per tornare dal form alla lista utenti!! -->
+        <button type="submit" [disabled]="!userForm.valid" class="btn btn-primary ms-2">Submit</button>
         <button type="reset" class="btn btn-secondary ms-2">Reset</button>
     </div>
 </form>
-<!--}-->
+

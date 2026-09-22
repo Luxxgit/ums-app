@@ -26,9 +26,17 @@ export class UserService {
     { id:10, name: "Simone", lastName: "Arancio", fiscalCode: "ARNSMN80A01H501M", phone: "9012345678", province: "Catania", email: "simone.arancio@example.com" },
     { id:11, name: "Chiara", lastName: "Azzurra", fiscalCode: "AZZCHR80A01H501R", phone: "0123456789", province: "Bari", email: "chiara.azzurra@example.com" }
   ];
-    getUser(): User [] 
+    getUsers(): User [] 
     {
       return this.users;
+    }
+    getUser(id:number): User | null {
+      const idx = this.users.findIndex(ele => ele.id === id);
+      if (idx === -1) {
+      return null;
+      }
+      return {...this.users[idx]}
+      //posso usare anche solo find() che cerca l'oggetto anzichè l'indice numerico
     }
     constructor() {
       //console.log('user service created')
@@ -37,10 +45,7 @@ export class UserService {
     this.users = this.users.filter (ele => ele.id !== user.id);
     }
     updateUser(user:User): boolean {
-      //findIndex() è un metodo standard degli Array in JavaScript che serve a cercare la posizione (l'indice)
-      // del primo elemento che soddisfa una determinata condizione.
-      // una volta che metto il form con campi modificabili NON HA SENSO METTERE IL FISCAL CODE O ALTRI DATI MODIFICABILI PER TROVARE UN ELEMENTO!!
-      // DEVO QUINDI METTERE UN ID UNIVOCO COLLEGATO A OGNI USER E IMMUTABILE.
+    //findIndex() è un metodo standard degli Array in JavaScript che serve a cercare la posizione (l'indice) del primo elemento che soddisfa una determinata condizione.
     const idx = this.users.findIndex(ele => ele.id === user.id);
     if (idx === -1) {
       return false
