@@ -13,7 +13,9 @@ export class UsersListComponent implements OnInit {
   //!!!!!!!!!!!! NOTA: non gestiamo più con Input!  (UsersList aveva bisogno di un elenco di users)
   //  perchè tolta logica in app.html passando variabile, messo <ROUTER-OUTLET> !!!!
   // IL COMPONENTE VIENE CARICATO DALL'OUTLET!
-  @Output () userDeleted = new EventEmitter<User>();
+  
+  
+  //@Output () userDeleted = new EventEmitter<User>(); elimino quando uso subject e subscription
 
   users: User[] = []; 
   // TOLGO QUANDO GESTISCO CON ROTTE: @Output () userToBeUpdated = new EventEmitter<User>();
@@ -35,7 +37,9 @@ export class UsersListComponent implements OnInit {
 
     
   deleteUser(user: User):void {
-    this.userDeleted.emit(user); // ok cosi emettiamo l'evento e l'ascoltatore sarebbe il componente padre ovvero app, quindi vado in app.html
+    // this.userDeleted.emit(user); // ok cosi emettiamo l'evento e l'ascoltatore sarebbe il componente padre ovvero app, quindi vado in app.html/// Tolgo quando subject
+    this.userService.userDeleted.next(user); // esegue il filter
+    this.users = this.userService.getUsers(); // aggiorna la vista locale con il nuovo array
   }
 
 }

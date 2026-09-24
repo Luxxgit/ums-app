@@ -27,9 +27,7 @@ export class UserFormComponent implements OnInit { //ricordati di importare sia 
   onSubmitForm(f: NgForm) {
     const userUpdated = {...f.value, id: this.user?.id ?? 0}
     // this.updateUser.emit(userUpdated); lo gestivo in app.html + app.ts, devo cambiare questa cosa
-
     // this.userService.updateUser(userUpdated); ////// con Subject, non chiamiamo il servizio, facciamo fare all'APP! come per gli eventi emitter!!
-    
     this.userService.userUpdated.next(userUpdated); //sarà app ad ascoltare quel valore, app che ha già il metodo pronto
     this.router.navigateByUrl('/users');  
   }

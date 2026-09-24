@@ -20,6 +20,7 @@ export class UserService {
   //userUpdated2 = new BehaviorSubject<User | null>(null); //tiene conto dell'ultimo valore emesso, quindi quando voglio che il subscriber prenda l'ultimo valore.
 
   userUpdated = new Subject <User>();  //ora come posso emettere un valore con questo Subject  --> VADO ALLO USER FORM
+  userDeleted = new Subject <User>();
 
   users: User[] = [
     { id:1, name: "Mario", lastName: "Rossi", fiscalCode: "RSSMRA80A01H501U", phone: "1234567890", province: "Roma", email: "mario.rossi@example.com" },

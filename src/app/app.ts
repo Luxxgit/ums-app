@@ -1,5 +1,6 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, OnDestroy } from '@angular/core';
 import { User, UserService } from './users/user-service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -7,7 +8,7 @@ import { User, UserService } from './users/user-service';
   standalone: false,
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnDestroy{
   //protected readonly title = signal('ums');
   protected readonly title = signal('User Management System'); //metto come title in app.html al posto di nome statico
   protected userCols = signal(12);
@@ -17,30 +18,43 @@ export class App {
   userService = inject (UserService) //o inietto in costruttore Dependency Injection
   users = this.userService.getUsers();
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
+  
+  // per il destroy aggiungo questo: // MEGLIO: INIZIALIZZO QUI FUORI E POI USO NEL COSTRUTTORE, SE NO NON POSSO USARLA NEL ngOnDestroy
+  userUpdatedSub: Subscription; 
+  userDeletedSub: Subscription;
   // CON AGGIUNTA SUBJECT IN SERVICE, AGGIUNGO UN COSTRUTTORE 
   constructor() {
-    this.userService.userUpdated.subscribe(user => {
+      this.userUpdatedSub = this.userService.userUpdated.subscribe(user => { // con destroy aggiungo this.userUpdatedSub =... cosi ritorno subito tale Subscription
+      //this.userService.userUpdated.subscribe(user => {
       this.onUpdateUser(user);
-    }
-    );
+      console.log('user updated');
+      });
+      this.userDeletedSub = this.userService.userDeleted.subscribe( user => {
+        this.onDeleteUser(user);
+        console.log('user deleted');
+      });
+  }
+  ngOnDestroy(): void {
+     this.userUpdatedSub.unsubscribe();
+      this.userDeletedSub.unsubscribe();
+     console.log('app distroyed'); // lo vedo solo nella console del termina/app
   }
   onDeleteUser(user:User):void {
     this.userService.deleteUser(user) ;
-    this.users = this.userService.getUsers();
+    //this.users = this.userService.getUsers();
   }
-  showUserForm(user:User):void{
+  /*showUserForm(user:User):void{
     //alert('evento showUserForm funziona!');
     this.selectedUser = {...user};// Object.assign({}, user)
     this.userCols.set(8);
     this.formCols.set(4);
-  }
+  }*/
   onUpdateUser(user:User) {
     this.userService.updateUser(user);
-    this.users = [...this.userService.getUsers()];
+    /*this.users = [...this.userService.getUsers()];
     this.selectedUser = null;
     this.userCols.set(12);
-    this.formCols.set(0);
+    this.formCols.set(0);*/
 
   }
 }
