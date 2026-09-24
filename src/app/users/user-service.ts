@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 export interface User {
   id: number;
@@ -13,6 +14,13 @@ export interface User {
   {providedIn: 'root'} 
 )
 export class UserService {
+
+  /*METTO UN SUBJECT (sim. ad eventEmitter) per farlo ascoltare dall'app, il subject lo passo prima allo user-form.component.ts con .next
+  /userUpdated prima era nello user-form.component.ts - SUBJECT è UN OBSERVABLE che EMETTE UN VALORE*/
+  //userUpdated2 = new BehaviorSubject<User | null>(null); //tiene conto dell'ultimo valore emesso, quindi quando voglio che il subscriber prenda l'ultimo valore.
+
+  userUpdated = new Subject <User>();  //ora come posso emettere un valore con questo Subject  --> VADO ALLO USER FORM
+
   users: User[] = [
     { id:1, name: "Mario", lastName: "Rossi", fiscalCode: "RSSMRA80A01H501U", phone: "1234567890", province: "Roma", email: "mario.rossi@example.com" },
     { id:2, name: "Luigi", lastName: "Bianchi", fiscalCode: "BNCLGU80A01H501V", phone: "0987654321", province: "Milano", email: "luigi.bianchi@example.com" },

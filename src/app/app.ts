@@ -17,6 +17,14 @@ export class App {
   userService = inject (UserService) //o inietto in costruttore Dependency Injection
   users = this.userService.getUsers();
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  // CON AGGIUNTA SUBJECT IN SERVICE, AGGIUNGO UN COSTRUTTORE 
+  constructor() {
+    this.userService.userUpdated.subscribe(user => {
+      this.onUpdateUser(user);
+    }
+    );
+  }
   onDeleteUser(user:User):void {
     this.userService.deleteUser(user) ;
     this.users = this.userService.getUsers();
