@@ -8,6 +8,11 @@ const routes: Routes = [{
   component: UsersListComponent
 },
 {
+  path: 'users/crate',
+  component: UserFormComponent,
+  pathMatch: 'full'
+},
+{
   path: 'users/:id',
   component: UserFormComponent
 },
