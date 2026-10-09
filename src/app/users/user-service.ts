@@ -17,21 +17,15 @@ export interface User {
 )
 export class UserService {
   apiUrl = environment.API_USER_URL; // AGGIUNTO QUANDO SU IMPORT E GETUSERS CON CHIAMATA HTTP!!
-
   userDeleted = new Subject<User>();
   userUpdated = new Subject<User>();
   userCreated = new Subject<User>();
-
   // SVUOTATO ARRAY UTENTI PERCHè I DATI SARANNO PRESI DINAMICAMENTE -> nel costruttore iniettiamo il client http!!!
   // correggere anche in users-list: anche li richiamato this.users = this.userService.getUsers()!!
   users: User[] = []; 
-
-  
-
   //getUsers(): User[] {
   //NOTA http di angular ritorna un Observable!!! Ricorda di importare su da RxJS
   getUsers(): Observable<User[]> {
-  
     return this.http.get<User[]>(this.apiUrl); //tipizzo dopo get cosi non mi dà errore dicendo che non identifica come observable
   }
   getUser(id: number): User | null {
@@ -41,9 +35,8 @@ export class UserService {
     }
     return { ...this.users[idx] }
   }
-  constructor(private http: HttpClient) { ///// NOTA: INIETTO HTTPCLIENT!!!!!!!!
+  constructor(private http: HttpClient) { ///// NOTA: INIETTO HTTPCLIENT!!!!!!!! oppure: private http = inject(HttpClient);
   }
-
   deleteUser(user: User) {
     this.users = this.users.filter(ele => ele.id !== user.id);
   }

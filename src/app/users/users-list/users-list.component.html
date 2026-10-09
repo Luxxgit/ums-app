@@ -12,29 +12,36 @@
     </tr>
   </thead>
   <tbody>
-    @for (singleUser of users; track singleUser.fiscalCode) {
+    <!-- NOTA: CON PIPE ASYNC: fa subscribe automatica e passa il valore a users, e in automatico farà unsubscribe -->
+    @if (users$ | async; as users) { 
+      @for (singleUser of users; track singleUser.fiscalCode) {
+        <tr>
+          <td>{{singleUser.id}}</td>
+          <td>{{singleUser.name}}</td>
+          <td>{{singleUser.lastName}}</td>
+          <td>{{singleUser.fiscalCode}}</td>
+          <td>{{singleUser.phone}}</td>
+          <td>{{singleUser.province}}</td>
+          <td>{{singleUser.email}}</td>
+          <td>
+            <div class="d-flex gap-1 justify-content-center align-items-center">
+              <a [routerLink]="['/users', singleUser.id, 'show']" class="btn btn-success">
+                <i class="bi bi-info"></i>
+              </a>
+              <a [routerLink]="['/users', singleUser.id]" class="btn btn-primary">
+                <i class="bi bi-pen"></i>
+              </a>
+              <button (click)="deleteUser(singleUser)"  class="btn btn-danger">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      }
+    } @else {
       <tr>
-        <td>{{singleUser.id}}</td>
-        <td>{{singleUser.name}}</td>
-        <td>{{singleUser.lastName}}</td>
-        <td>{{singleUser.fiscalCode}}</td>
-        <td>{{singleUser.phone}}</td>
-        <td>{{singleUser.province}}</td>
-        <td>{{singleUser.email}}</td>
-        <td>
-          <div class="d-flex gap-1 justify-content-center align-items-center">
-            <a [routerLink]="['/users', singleUser.id, 'show']" class="btn btn-success">
-              <i class="bi bi-info"></i>
-            </a>
-            <a [routerLink]="['/users', singleUser.id]" class="btn btn-primary">
-              <i class="bi bi-pen"></i>
-            </a>
-            <button (click)="deleteUser(singleUser)"  class="btn btn-danger">
-              <i class="bi bi-trash3"></i>
-            </button>
-          </div>
-        </td>
-      </tr>
+        <td colspan="8" class="text-center">Caricamento in corso o nessun utente trovato...</td>
+    </tr>
     }
   </tbody>
 </table>
