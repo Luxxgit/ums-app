@@ -18,9 +18,11 @@ export class UserService {
   /*METTO UN SUBJECT (sim. ad eventEmitter) per farlo ascoltare dall'app, il subject lo passo prima allo user-form.component.ts con .next
   /userUpdated prima era nello user-form.component.ts - SUBJECT è UN OBSERVABLE che EMETTE UN VALORE*/
   //userUpdated2 = new BehaviorSubject<User | null>(null); //tiene conto dell'ultimo valore emesso, quindi quando voglio che il subscriber prenda l'ultimo valore.
-
-  userUpdated = new Subject <User>();  //ora come posso emettere un valore con questo Subject  --> VADO ALLO USER FORM
-  userDeleted = new Subject <User>();
+  
+  // Subject è un particolare Observable di RxJS, che riceve ed emette valori
+  userDeleted = new Subject <User>(); // NEXT è IN USERS-LIST.COMPONENT.TS ----> SUBSCRIPTION CMQ IN APP.TS PER TUTTI E TRE I SUBJECT !!!
+  userUpdated = new Subject <User>(); // NEXT è IN USER-FORM.COMPONENT.TS
+  userCreated = new Subject <User>(); // NEXT è IN USER-FORM.COMPONENT.TS
 
   users: User[] = [
     { id:1, name: "Mario", lastName: "Rossi", fiscalCode: "RSSMRA80A01H501U", phone: "1234567890", province: "Roma", email: "mario.rossi@example.com" },
@@ -62,4 +64,17 @@ export class UserService {
     this.users[idx] = {...user};
     return true;
     }
+
+    createUser(user:User): boolean {
+    //findIndex() è un metodo standard degli Array in JavaScript che serve a cercare la posizione (l'indice) del primo elemento che soddisfa una determinata condizione.
+    const idx = this.users.findIndex(ele => ele.email === user.email);
+    if (idx !== -1) {
+      return false;
+    }
+    //aggiungo il nuovo utente alla fine dell'array di users []!!:
+    user.id = this.users.length + 1;
+    this.users.push(user);
+    return true;
+    }
+    //ora andiamo in app.component e metteremo Subscription per userCreatedSub etc
 }

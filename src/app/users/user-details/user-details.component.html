@@ -1,0 +1,43 @@
+<!--<p>{{user | json}}</p>-->
+<!-- NOTA BENE: invece di mettere a ogni valore il punto di domanda {{user.id}} metto l'if che se non c'è l'utente non viene mostrata la tabella! -->
+<h3>User details</h3>
+@if (user) {
+<table class="table table-bordered">
+    <tbody>
+    <!--<tr>
+        <td colspan="2">&nbsp;</td>
+    </tr>-->
+    <tr>
+        <td>id</td>
+        <td>{{user.id}}</td>
+    </tr>
+    <tr>
+        <td>Name</td>
+        <td>{{user.name}}</td>
+    </tr>
+    <tr>
+        <td>Last Name</td>
+        <td>{{user.lastName}}</td>
+    </tr>
+    <tr>
+        <td>Fiscal Code</td>
+        <td>{{user.fiscalCode}}</td>
+    </tr>
+    <tr>
+        <td>Phone</td>
+        <td>{{user.phone}}</td>
+    </tr>
+    <tr>
+        <td>Province</td>
+        <td>{{user.province}}</td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td>{{user.email}}</td>
+    </tr>
+    </tbody>
+</table>
+} @else {
+    <div class="alert alert-danger">User not found</div>
+}
+<div class="d-flex justify-content-center pt-5 pb-5"><a [routerLink]="['/users']" class="btn btn-success">BACK TO LIST</a></div>

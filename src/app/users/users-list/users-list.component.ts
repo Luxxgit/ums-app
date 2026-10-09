@@ -35,11 +35,13 @@ export class UsersListComponent implements OnInit {
     this.router.navigate(['users', user.id])
   }
 
-    
+ //QUANDO L'UTENTE CLICCA IL BOTTONE NEL COMPONENTE DELLA LISTA:   
   deleteUser(user: User):void {
     // this.userDeleted.emit(user); // ok cosi emettiamo l'evento e l'ascoltatore sarebbe il componente padre ovvero app, quindi vado in app.html/// Tolgo quando subject
-    this.userService.userDeleted.next(user); // esegue il filter
-    this.users = this.userService.getUsers(); // aggiorna la vista locale con il nuovo array
+    
+    // 1. Invii il segnale "radio" dicendo qual è l'utente da eliminare --> VA IN APP!! DOVE C'è ABBONAMENTO A QUEL CANALE RADIO
+    this.userService.userDeleted.next(user);
+    this.users = this.userService.getUsers(); // 2. Chiedi subito l'array aggiornato al servizio per ridisegnare la tabella // aggiorna la vista locale con il nuovo array
   }
 
 }
