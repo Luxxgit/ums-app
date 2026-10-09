@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { UsersListComponent } from './users/users-list/users-list.component';
 import { UserFormComponent } from './users/user-form/user-form.component';
 import { UserDetailsComponent } from './users/user-details/user-details.component';
-
 const routes: Routes = [{
   path: 'users',
   component: UsersListComponent
@@ -31,7 +30,6 @@ const routes: Routes = [{
   redirectTo: 'users' // Oppure carica un PageNotFoundComponent
 }
 ];
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

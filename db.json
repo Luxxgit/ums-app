@@ -1,55 +1,103 @@
 {
   "users": [
     {
-      "id": "3",
-      "name": "Hidran3",
-      "lastname": "Arias3",
-      "email": "hidran@gmail.com",
-      "fiscalcode": "RSAHRN72M22Z444S",
-      "province": "Torino",
-      "phone": "454545455",
-      "age": 43
+      "id": 1,
+      "name": "Mario",
+      "lastName": "Rossi",
+      "fiscalCode": "RSSMRA80A01H501U",
+      "phone": "1234567890",
+      "province": "Roma",
+      "email": "mario.rossi@example.com"
     },
     {
-      "name": "PATCH LUXXXX",
-      "lastname": "Obladì",
-      "email": "hidran@gmail.com",
-      "fiscalcode": "RSAHRN72M22Z444S",
-      "province": "Torino",
-      "phone": "454545455",
-      "age": 43,
-      "id": "4"
+      "id": 2,
+      "name": "Luigi",
+      "lastName": "Bianchi",
+      "fiscalCode": "BNCLGU80A01H501V",
+      "phone": "0987654321",
+      "province": "Milano",
+      "email": "luigi.bianchi@example.com"
     },
     {
-      "name": "New user",
-      "lastname": "From vscode",
-      "email": "newuser@gmail.com",
-      "fiscalcode": "NUAHRN72M22Z445T",
+      "id": 3,
+      "name": "Giulia",
+      "lastName": "Verdi",
+      "fiscalCode": "VRDGIL80A01H501K",
+      "phone": "2345678901",
       "province": "Torino",
-      "phone": "454545455",
-      "age": 45,
-      "id": "GQ1_jAf7RjQ"
+      "email": "giulia.verdi@example.com"
     },
     {
-      "id": "jM9jokhFh7w",
-      "name": "Hidran1",
-      "lastname": "Arias1",
-      "email": "hidran@gmail.com",
-      "fiscalcode": "RSAHRN72M22Z444S",
-      "province": "Torino",
-      "phone": "454545455",
-      "age": 43
+      "id": 4,
+      "name": "Elena",
+      "lastName": "Gialli",
+      "fiscalCode": "GLLELN80A01H501S",
+      "phone": "3456789012",
+      "province": "Napoli",
+      "email": "elena.gialli@example.com"
     },
     {
-      "name": "NEW USER TEST REQUEST",
-      "lastname": "Arias3",
-      "email": "hidran@gmail.com",
-      "fiscalcode": "RSAHRN72M22Z444S",
-      "province": "Torino",
-      "phone": "454545455",
-      "age": 43,
-      "id": "ThSEcwK2h2c"
+      "id": 5,
+      "name": "Marco",
+      "lastName": "Neri",
+      "fiscalCode": "NRIMRC80A01H501N",
+      "phone": "4567890123",
+      "province": "Palermo",
+      "email": "marco.neri@example.com"
+    },
+    {
+      "id": 6,
+      "name": "Alessia",
+      "lastName": "Marrone",
+      "fiscalCode": "MRRALS80A01H501Q",
+      "phone": "5678901234",
+      "province": "Genova",
+      "email": "alessia.marrone@example.com"
+    },
+    {
+      "id": 7,
+      "name": "Andrea",
+      "lastName": "Celeste",
+      "fiscalCode": "CLSTND80A01H501Z",
+      "phone": "6789012345",
+      "province": "Bologna",
+      "email": "andrea.celeste@example.com"
+    },
+    {
+      "id": 8,
+      "name": "Sara",
+      "lastName": "Rosa",
+      "fiscalCode": "RSASRA80A01H501X",
+      "phone": "7890123456",
+      "province": "Firenze",
+      "email": "sara.rosa@example.com"
+    },
+    {
+      "id": 9,
+      "name": "Paolo",
+      "lastName": "Viola",
+      "fiscalCode": "VLAPAO80A01H501C",
+      "phone": "8901234567",
+      "province": "Venezia",
+      "email": "paolo.viola@example.com"
+    },
+    {
+      "id": 10,
+      "name": "Simone",
+      "lastName": "Arancio",
+      "fiscalCode": "ARNSMN80A01H501M",
+      "phone": "9012345678",
+      "province": "Catania",
+      "email": "simone.arancio@example.com"
+    },
+    {
+      "id": 11,
+      "name": "Chiara",
+      "lastName": "Azzurra",
+      "fiscalCode": "AZZCHR80A01H501R",
+      "phone": "0123456789",
+      "province": "Bari",
+      "email": "chiara.azzurra@example.com"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

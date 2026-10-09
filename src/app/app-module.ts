@@ -2,16 +2,12 @@ import { NgModule, ApplicationRef, provideBrowserGlobalErrorListeners } from '@a
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-//import { UsersComponent } from './users/users.component'; NOTA: UNA VOLTA CHE CREO CARTELLA DEL MODULO, IMPORTO QUELLA NONIL SINGOLO FILE ;)
 import { UsersModule } from './users/users-module';
 import { ThemeTogglerComponent } from './theme-toggler/theme-toggler.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
 import { provideHttpClient } from '@angular/common/http';
-
 @NgModule({
-
-  
   declarations: [
     // I componenti tradizionali vanno qui //
     App, // Il componente radice (<app-root>)
@@ -20,8 +16,6 @@ import { provideHttpClient } from '@angular/common/http';
     FooterComponent, // Il piè di pagina
   ], //// <-- Contiene i componenti "globali" o di layout della tua applicazione, ovvero quelli che non appartengono a un sotto-modulo specifico (come UsersModule).
      // e che comunque appartengono a questo specifico modulo.
-
-
   imports: [
     //HttpClientModule // USATO NEL CORSO MA DEPRECATO NELLE ULTIME VERSIONI DI ANGULAR!!
     BrowserModule, // Modulo fondamentale di Angular per il browser (fornisce direttive base come *ngIf, *ngFor)
@@ -29,12 +23,9 @@ import { provideHttpClient } from '@angular/common/http';
     UsersModule, // 👈 IL TUO MODULO DEGLI UTENTI!
     //UsersComponent // <-- SE Componente Standalone
   ], //// <-- Contiene gli altri moduli (NgModule) necessari per far funzionare l'applicazione a livello globale.
-
-
   /* Metti a disposizione dell'intera applicazione i componenti esportati da UsersModule (quelli registrati nei suoi exports, 
   come UsersListComponent o UserFormComponent).
   Colleghi le rotte definite in UsersRoutingModule al sistema di navigazione principale.*/
-
   providers: [
     provideHttpClient(), // NOTA: IMPORTATO ANCHE SOPRA,RICORDA!!
     provideBrowserGlobalErrorListeners(), // Intercetta gli errori globali nel browser
@@ -44,12 +35,8 @@ import { provideHttpClient } from '@angular/common/http';
   bootstrap: [App], 
   // <-- Indica ad Angular qual è il componente da cui deve partire l'applicazione all'avvio.
 })
-
 export class AppModule {
- 
 }
-
-
 /*
 In sintesi: UsersModule impacchetta e isola tutta la logica di gestione degli utenti,
 mentre AppModule lo "importa" e lo unisce al resto del layout (Navbar, Footer, AppRoutingModule).

@@ -12,7 +12,7 @@ export class UserDetailsComponent implements OnInit{
 
   user: User | null = null;
   constructor(private userService: UserService, private route:ActivatedRoute) {}
-    
+  
   ngOnInit(): void {
       this.route.paramMap.subscribe(param => {
       const theId = param.get('id');
@@ -20,7 +20,6 @@ export class UserDetailsComponent implements OnInit{
       if (!theId || isNaN(Number(theId))) return;
       const id = Number(theId);
       this.user = this.userService.getUser(id); 
-      
       //const fullSegment = `${theId}/show`;
     })
   }

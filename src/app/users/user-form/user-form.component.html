@@ -1,5 +1,5 @@
 <!--una volta fatto import in user-form.component.ts, qui posso avere disponibili i dati utenti ricevuti nel template app.html dal tag app-user-form
-la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'oggetto nella sua rappresentazione JSON 
+
 <p>{{user | json}}</p>-->
 <!--@if (user) OPPURE { metto Partial<user> in componente-->
 <!-- TEMPLATE DRIVEN FORM DI ANGULAR -->
@@ -65,7 +65,6 @@ la | è operatore PIPE, di ridirezionamento, pipe di Angular, che trasforma l'og
         <input type="text" [(ngModel)]="user.province" id="province" name="province" class="form-control" placeholder="Province">
     </div>
 }
-
 @else {
     <div class="alert alert-danger">User not found</div>
 }
