@@ -24,18 +24,21 @@ export class UserService {
   // correggere anche in users-list: anche li richiamato this.users = this.userService.getUsers()!!
   users: User[] = []; 
   //getUsers(): User[] {
-  //NOTA http di angular ritorna un Observable!!! Ricorda di importare su da RxJS
+  //1) NOTA http di angular ritorna un Observable!!! Ricorda di importare su da RxJS
+  constructor(private http: HttpClient) { ///// NOTA: INIETTO HTTPCLIENT!!!!!!!! oppure: private http = inject(HttpClient);
+  }
   getUsers(): Observable<User[]> {
     return this.http.get<User[]>(this.apiUrl); //tipizzo dopo get cosi non mi dà errore dicendo che non identifica come observable
   }
-  getUser(id: number): User | null {
-    const idx = this.users.findIndex(ele => ele.id === id);
+  //2) dopo getUsers per lista utenti, dobbiamo rendere observable anche qui user / users!!
+  // inoltre nota che non ho più l'array da filtrare  con findIndex perchè faccio direttamente chiamata http a quello specifico id che voglio!!
+  getUser(id: number): Observable<User | null>  {
+    return this.http.get<User>(this.apiUrl + '/' + id) // questo restituisce un oggetto (HttpClient fa ciò), dal file json del json-server con es. id=4 (Elena Galli)
+    /*const idx = this.users.findIndex(ele => ele.id === id);
     if (idx === -1) {
       return null;
     }
-    return { ...this.users[idx] }
-  }
-  constructor(private http: HttpClient) { ///// NOTA: INIETTO HTTPCLIENT!!!!!!!! oppure: private http = inject(HttpClient);
+    return { ...this.users[idx] }*/
   }
   deleteUser(user: User) {
     this.users = this.users.filter(ele => ele.id !== user.id);

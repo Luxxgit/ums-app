@@ -42,7 +42,7 @@ export class App implements OnDestroy{
   ngOnDestroy(): void {
     this.userUpdatedSub.unsubscribe();
     this.userDeletedSub.unsubscribe();
-    console.log('app distroyed'); // lo vedo solo nella console del termina/app
+    //console.log('app distroyed'); // lo vedo solo nella console del termina/app
   }
   onDeleteUser(user:User):void {
     this.userService.deleteUser(user) ; //ESEGUE LA FUNZIONE IN USERSERVICE CHE FILTRA L'ARRAY DI USERS RITORNANDO TUTTI TRANNE QUELLO CON ID CLICCATO, DA ELIMINARE.

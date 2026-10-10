@@ -4,9 +4,11 @@
 <!--@if (user) OPPURE { metto Partial<user> in componente-->
 <!-- TEMPLATE DRIVEN FORM DI ANGULAR -->
 <form  #userForm= "ngForm" (ngSubmit)="onSubmitForm(userForm)">
-    @if (user) {
+    @if (user$ | async; as user) {
     <div class="mb-3">
         <label for="name" class="form-label">Name</label>
+        <!-- hidden che passa l'id del form -->
+        <input type="hidden" name="id" [(ngModel)] = "user.id">
         <input type="text" #nameForm = "ngModel" required [(ngModel)]="user.name"  id="name" name="name" class="form-control"  minlength="4"   placeholder="User name">
         @if(nameForm.invalid && (nameForm.dirty || nameForm.touched)){
         <div class="alert alert-danger">
