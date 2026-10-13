@@ -23,7 +23,7 @@ export class UserFormComponent implements OnInit { //ricordati di importare sia 
         const id = Number(theId);
         if(id) {
           return this.userService.getUser(id)
-        } else {return of(null)};
+        } else {return this.initUser()};
       })
     );
     /*this.route.paramMap.subscribe( params => {
@@ -41,8 +41,11 @@ export class UserFormComponent implements OnInit { //ricordati di importare sia 
     //const userUpdated = {...f.value, id}
     const userUpdated = {...f.value}
     if(!id) {
+      // Se è un nuovo utente, strappiamo via l'id prima di mandarlo al server (POST)
+      delete(userUpdated.id);
       this.userService.userCreated.next(f.value); // poi creiamo però createUser() in user.service.ts che sarà poi chiamato da ------app.ts
     } else {
+      // Se è una modifica, l'id c'è già ed è pronto per il PUT
       this.userService.userUpdated.next(userUpdated); //sarà app ad ascoltare quel valore, -------app.ts che ha già il metodo pronto
       // !!!!!!!!! ATTENTA !!!!!!!!!
       // in realtà è per ereditare vecchi passaggi di svilupp ed per esercitarmi E FARE ESEMPIO USO DI SUBJECT, SUBSCRIPTION E UNSUBSCRIBE che passiamo per app.ts, 
@@ -51,8 +54,8 @@ export class UserFormComponent implements OnInit { //ricordati di importare sia 
     }
     this.router.navigateByUrl('/users');  
   }
-  /*private initUser() {
-    this.user$ = of({
+  private initUser(): Observable<User> {
+    return of({
       id: 0 ,
       name: '',
       lastName: '',
@@ -61,6 +64,6 @@ export class UserFormComponent implements OnInit { //ricordati di importare sia 
       province: '',
       email: '',
     })
-  }*/
+  }
 }
 

@@ -1,7 +1,7 @@
 import { Component , EventEmitter, OnInit, Output, Input, inject} from '@angular/core';
 import { User, UserService } from '../user-service';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Observable, of, Subscribable, Subscription } from 'rxjs';
 
 @Component({ 
   selector: 'app-users-list',
@@ -10,28 +10,33 @@ import { Observable } from 'rxjs';
   templateUrl: './users-list.component.html',
 })
 export class UsersListComponent /*implements OnInit*/ {
-  // per correggere "Type Observable is missing the following properties etc etc" sotto dove  this.users = this.userService.getUsers();
-  // devo correggere // users: User[] = []; DEVO DIRE CHE è UN OBSERVABLE !!! VEDI IN SERVICE !!! 
-  // TOLGO QUESTO LASCIO SOLO GIU // users$!: Observable<User[]>;  // ok e piu pulito di users$= new Observable <User[]>()
-  // oppure sotto direttamente accedendo a users$ = this.userService.getUsers() --> così sa già che è un observable perchè getUser()
-  //users: User[] = []; //rimetto perchè uso in subscribe!! /////// FACCIO CON PIPE ASYNC PER CONSUMARE OBSERVABLE IN TEMPLATE USERS-LIST.HTML
-  router= inject (Router);
-  userService = inject(UserService); 
-  /////////////////////// metto solo questo di seguito che è più che sufficiente: /////////////
-  users$ = this.userService.getUsers(); //////// FACCIO CON PIPE ASYNC PER CONSUMARE OBSERVABLE IN TEMPLATE USERS-LIST.HTML
-    /*ngOnInit () {
-      //this.users$ = this.userService.getUsers();
-      this.users$.subscribe(users => {
-      console.log (users); //ok vedo risposta file json con elenco utenti
-      this.users = users
-    });
-  }*/
+  //router= inject (Router); //userService = inject(UserService);// non uso inject ma injection nel constructor, cosi uso quello anche per inizializzare altre cose.
+  users$: Observable<User[]> = of([]);
+  loadUsers: Subscription;
+
+  constructor(private userService:UserService, private router: Router) {
+    //this.users$ = this.userService.getUsers(); non mi serve più qui diretta, faccio fare al behaviorsubject!!!!!!
+    this.loadUsers= this.userService.usersSubject.subscribe(res => {
+      if(res) {
+        this.users$ = this.userService.getUsers();
+      }
+    })
+    
+  }
+  //metto solo questo di seguito che è più che sufficiente:  users$ = this.userService.getUsers();//Ma poi faccio metodo alternativo del corso cosi allineato
+  //////// FACCIO CON PIPE ASYNC PER CONSUMARE OBSERVABLE IN TEMPLATE USERS-LIST.HTML
+  /*Dato che inizializzare un Observable nel costruttore non fa operazioni pesanti o blocchi, farlo lì è assolutamente sicuro e pulito
+  //ed evita che se lo metti nll'ngOnInit typescript ti dica che la variabile non è stata inizializzata e tocca mettere il punto esclamativo per
+  ngOnInit () {
+      this.users$ = this.userService.getUsers()
+  };*/
   updateUser(user: User): void {
     this.router.navigate(['users', user.id])
   }
- //QUANDO L'UTENTE CLICCA IL BOTTONE NEL COMPONENTE DELLA LISTA:   
+ //QUANDO L'UTENTE CLICCA IL BOTTONE TRASH NEL COMPONENTE DELLA LISTA:   
   deleteUser(user: User):void {
     this.userService.userDeleted.next(user);
-    this.users$ = this.userService.getUsers(); 
+    //this.users$ = this.userService.getUsers();//NON mi serve più col Behaviorsubject: ci pensa lui a ricaricare lista se il service dice che è true il delete
+    //vedi qui su poi if(res) -- res sarebbe il true che riceve dalla funzione in service che fa chiamata con DELETE al db deleteUser(user: User): Observable<void> {
   }
 }

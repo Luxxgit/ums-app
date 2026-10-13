@@ -1,6 +1,6 @@
 import { HttpClient, HttpClientCommonOptions } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { BehaviorSubject, finalize, Observable, Subject, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 export interface User {
@@ -20,44 +20,57 @@ export class UserService {
   userDeleted = new Subject<User>();
   userUpdated = new Subject<User>();
   userCreated = new Subject<User>();
-  // SVUOTATO ARRAY UTENTI PERCHè I DATI SARANNO PRESI DINAMICAMENTE -> nel costruttore iniettiamo il client http!!!
-  // correggere anche in users-list: anche li richiamato this.users = this.userService.getUsers()!!
+
+  public usersSubject = new BehaviorSubject<boolean>(false); 
+
   users: User[] = []; 
-  //getUsers(): User[] {
-  //1) NOTA http di angular ritorna un Observable!!! Ricorda di importare su da RxJS
-  constructor(private http: HttpClient) { ///// NOTA: INIETTO HTTPCLIENT!!!!!!!! oppure: private http = inject(HttpClient);
+
+  constructor(private http: HttpClient) {
+    this.usersSubject.next(true);
   }
   getUsers(): Observable<User[]> {
-    return this.http.get<User[]>(this.apiUrl); //tipizzo dopo get cosi non mi dà errore dicendo che non identifica come observable
+    return this.http.get<User[]>(this.apiUrl);
   }
-  //2) dopo getUsers per lista utenti, dobbiamo rendere observable anche qui user / users!!
-  // inoltre nota che non ho più l'array da filtrare  con findIndex perchè faccio direttamente chiamata http a quello specifico id che voglio!!
+
   getUser(id: number): Observable<User | null>  {
-    return this.http.get<User>(this.apiUrl + '/' + id) // questo restituisce un oggetto (HttpClient fa ciò), dal file json del json-server con es. id=4 (Elena Galli)
-    /*const idx = this.users.findIndex(ele => ele.id === id);
-    if (idx === -1) {
-      return null;
-    }
-    return { ...this.users[idx] }*/
+    return this.http.get<User>(this.apiUrl + '/' + id) 
+
   }
-  deleteUser(user: User) {
-    this.users = this.users.filter(ele => ele.id !== user.id);
+
+  deleteUser(user: User): Observable<void> {
+    return this.http.delete<void>(this.apiUrl + '/' + user.id)
+    .pipe(
+      tap(() => {
+        this.usersSubject.next(true);
+      })
+    )
   }
-  updateUser(user: User): boolean {
-    const idx = this.users.findIndex(ele => ele.id === user.id);
-    if (idx === -1) {
-      return false
-    }
-    this.users[idx] = { ...user };
-    return true;
+
+  updateUser(user: User): Observable<User> {
+    return this.http.put<User>(this.apiUrl + '/' + user.id, user).pipe(
+      tap(() => {
+        this.usersSubject.next(true);
+      })
+    )
   }
-  createUser(user: User): boolean {
-    const idx = this.users.findIndex(ele => ele.email === user.email);
-    if (idx !== -1) {
-      return false;
-    }
-    user.id = this.users.length + 1;
-    this.users.push(user);
-    return true;
+
+  createUser(user: User): Observable<User> {
+    return this.http.post<User>(this.apiUrl, user).pipe(
+      tap(() => {
+        this.usersSubject.next(true);
+      })
+    )
+
   }
 }
+//////////NOTA: METTO finalize invece di .pipe (tap()) perchè 
+/*tap intercetta il momento esatto in cui arriva la risposta dal server, ma a volte la risposta arriva mentre il server sta ancora chiudendo la transazione sul database.
+PROVO finalize (che fa parte sempre di RxJS) si attiva soltanto quando l'intera operazione HTTP si è conclusa e chiusa al 100%. In questo modo siamo sicuri 
+al millimetro che il server ha finito il suo lavoro di cancellazione/scrittura, e solo dopo fa partire la campanella usersSubject.next(true) per ricaricare la lista.
+finalize TUTTAVIA NON mi risolve il bug per cui la campanella della cancellazione viene inviata prima che il server abbia completato il delete e quindi 
+mi appare ancora l'utente cancellato e devo cancellare una seconda volta per toglierlo!!*/
+
+//Il Service fa la cancellazione.
+//Appena ha fatto, grida nel megafono: this.usersSubject.next(true); (cioè: "Mando un true a tutti!").
+//La lista (quindi passo a users-list.component.ts), che era lì in ascolto (.subscribe(res => ...)), 
+//sente arrivare quel true, lo chiama res, vede che è vero, e si ricarica!}

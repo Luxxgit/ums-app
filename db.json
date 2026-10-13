@@ -1,7 +1,7 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Mario",
       "lastName": "Rossi",
       "fiscalCode": "RSSMRA80A01H501U",
@@ -10,7 +10,7 @@
       "email": "mario.rossi@example.com"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Luigi",
       "lastName": "Bianchi",
       "fiscalCode": "BNCLGU80A01H501V",
@@ -19,7 +19,7 @@
       "email": "luigi.bianchi@example.com"
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Giulia",
       "lastName": "Verdi",
       "fiscalCode": "VRDGIL80A01H501K",
@@ -28,7 +28,7 @@
       "email": "giulia.verdi@example.com"
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Elena",
       "lastName": "Gialli",
       "fiscalCode": "GLLELN80A01H501S",
@@ -37,25 +37,25 @@
       "email": "elena.gialli@example.com"
     },
     {
-      "id": 5,
-      "name": "Marco",
+      "id": "5",
+      "name": "Marcoooo",
       "lastName": "Neri",
+      "email": "marco.neri@example.com",
       "fiscalCode": "NRIMRC80A01H501N",
       "phone": "4567890123",
-      "province": "Palermo",
-      "email": "marco.neri@example.com"
+      "province": "Palermo"
     },
     {
-      "id": 6,
-      "name": "Alessia",
+      "id": "6",
+      "name": "Alessia22",
       "lastName": "Marrone",
+      "email": "alessia.marrone@example.com",
       "fiscalCode": "MRRALS80A01H501Q",
       "phone": "5678901234",
-      "province": "Genova",
-      "email": "alessia.marrone@example.com"
+      "province": "Genova"
     },
     {
-      "id": 7,
+      "id": "7",
       "name": "Andrea",
       "lastName": "Celeste",
       "fiscalCode": "CLSTND80A01H501Z",
@@ -64,7 +64,7 @@
       "email": "andrea.celeste@example.com"
     },
     {
-      "id": 8,
+      "id": "8",
       "name": "Sara",
       "lastName": "Rosa",
       "fiscalCode": "RSASRA80A01H501X",
@@ -73,31 +73,23 @@
       "email": "sara.rosa@example.com"
     },
     {
-      "id": 9,
+      "id": "9",
       "name": "Paolo",
       "lastName": "Viola",
+      "email": "paolo.viola@example.com",
       "fiscalCode": "VLAPAO80A01H501C",
       "phone": "8901234567",
-      "province": "Venezia",
-      "email": "paolo.viola@example.com"
+      "province": "Venezia"
     },
     {
-      "id": 10,
-      "name": "Simone",
-      "lastName": "Arancio",
-      "fiscalCode": "ARNSMN80A01H501M",
-      "phone": "9012345678",
-      "province": "Catania",
-      "email": "simone.arancio@example.com"
-    },
-    {
-      "id": 11,
-      "name": "Chiara",
-      "lastName": "Azzurra",
-      "fiscalCode": "AZZCHR80A01H501R",
-      "phone": "0123456789",
-      "province": "Bari",
-      "email": "chiara.azzurra@example.com"
+      "id": "VP9YhiVeagQ",
+      "name": "Lucia",
+      "lastName": "Mangi",
+      "email": "lucia.mangil@gmail.com",
+      "fiscalCode": "NRIMRC80A01H501N",
+      "phone": "5678901234",
+      "province": "BO"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
