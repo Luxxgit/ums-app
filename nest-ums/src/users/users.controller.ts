@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common'; 
+import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common'; 
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -9,17 +9,31 @@ import { UsersService } from './users.service';
 @Controller('users')
 
 export class UsersController {
-    //constructor(@InjectRepository(User) private readonly usersRepository: Repository<User>) {}
-    constructor(private userService: UsersService) {} // se spostiamo operazioni in service, ora il costruttore lo usiamo per iniettare il servizio...
-    //Il Decoratore sul metodo fa da "Grilletto": @Get() sopra alla funzione dice a NestJS: 
-    //"Se qualcuno fa una richiesta HTTP di tipo GET esattamente su quell'indirizzo (/users), devi far scattare questa specifica funzione".
+    constructor(private readonly userService: UsersService) {}
 
     @Get()
-    async getUsers(): Promise<User[]>{                           // ritorna un elenco di utenti, quindi un array. I METODI DEI REPOSITORY RITORNANO UNA PROMISE.
-        return this.userService.findAll();                       // con find trova i dati utente
-                                                                 // return ['ciao ragazzo', 'hello boy', 'bonjour garcon'];
+    async getUsers(): Promise<User[]>{                        
+        return this.userService.findAll();                                                                          
     }
-    //Il return chiude il cerchio: Appena la funzione viene eseguita, NestJS prende quello che restituisce (nel tuo caso l'array di utenti),
-    //lo impacchetta automaticamente in formato JSON e lo rispedisce al client (browser o Postman) con uno stato HTTP 200 OK.
-    //quindi in tal caso a localhost:3001/users vedremo array di utenti in formato JSON!!
+
+    @Get(':id') 
+    async getSingleUser(@Param('id', ParseIntPipe) id:number): Promise<User | null> {
+        return this.userService.findOneUser(id);  
+        //prende l'oggetto resituito dal Service e in automatico, col return, lo trasforma in JSON,
+        //lo inserisce nel corpo (body) di una risposta HTTP con codice 200 OK e lo spedice di ritorno al client che aveva fatto la chiamata: LI MI MOSTRA L'UTENTE!
+    }
 }
+//@Param('id'): È il "gancio" che dice: "Prendi il PARAMETRO della rotta :id che si trova nell'URL e assegnalo a questa variabile".
+//@Query('id'): ci dice di prendere l'id della QUERY, è diverso, per quello è da specificare @Param
+//id: number: È la variabile dove verrà salvato quel valore (se usi le pipe di validazione di NestJS, verrà anche convertito automaticamente da stringa a numero).
+// METTO ParseIntPipe: pipe, che fa il parse di un numero integer e genera errori se quello che passiamo nell'url non è un numero!!
+
+/* parseInt()  ---  Nel contesto delle API e del web, quando ricevi un parametro dall'URL (come un ID: /users/5) o da un input di un form, 
+arriva sempre sotto forma di stringa (es. "5"), anche se rappresenta un numero.  -----  Pipe di NestJS (come ParseIntPipe) che lo fanno in automatico per te! */
+
+/*il flusso è:
+1- L'utente fa una richiesta a /users/5
+2- Il @Get(':id') intercetta la rotta
+3- Il @Param('id') estrae quel 5 dall'URL
+4- Tu lo passi a this.userService.findOneUser(id) per cercarlo nel database!
+*/
