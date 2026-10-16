@@ -1,5 +1,5 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common'; 
-import { Repository } from 'typeorm';
+import { Controller, Delete, Get, Param, ParseIntPipe } from '@nestjs/common'; 
+import { DriverPackageNotInstalledError, Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { UsersService } from './users.service';
@@ -22,6 +22,14 @@ export class UsersController {
         //prende l'oggetto resituito dal Service e in automatico, col return, lo trasforma in JSON,
         //lo inserisce nel corpo (body) di una risposta HTTP con codice 200 OK e lo spedice di ritorno al client che aveva fatto la chiamata: LI MI MOSTRA L'UTENTE!
     }
+
+    @Delete(':id') 
+    async deleteUser(@Param('id', ParseIntPipe) id:number): Promise<boolean> {
+        return this.userService.removeUser(id);  
+        //prende l'oggetto resituito dal Service e in automatico, col return, lo trasforma in JSON,
+        //lo inserisce nel corpo (body) di una risposta HTTP con codice 200 OK e lo spedice di ritorno al client che aveva fatto la chiamata: LI MI MOSTRA L'UTENTE!
+    }
+
 }
 //@Param('id'): È il "gancio" che dice: "Prendi il PARAMETRO della rotta :id che si trova nell'URL e assegnalo a questa variabile".
 //@Query('id'): ci dice di prendere l'id della QUERY, è diverso, per quello è da specificare @Param

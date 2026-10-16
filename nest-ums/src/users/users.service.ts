@@ -17,5 +17,10 @@ export class UsersService {
             where: {id: id}
         });
     }
-
+    async removeUser(id:number): Promise<boolean> {
+        const res = await this.usersRepository.delete(id);
+        console.log(res); //DeleteResult { raw: [], affected: 1 }
+        return Boolean(res.affected); //0 è false vuol dire che non avrà fatto nulla, se no true perchè uguale a 1 o >1 e vuol dire che ha eliminato il record
+        
+    }
 }
