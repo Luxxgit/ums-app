@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  getHello(): string {
-    return 'Hello World!';
+  getHello(): Array<string> {
+    return ['Hello World!', 'Ciao Mondo!', 'Bonjour le monde!'];
   }
 }
