@@ -36,6 +36,7 @@ export class App implements OnDestroy{
   ngOnDestroy(): void {
     this.userUpdatedSub.unsubscribe();
     this.userDeletedSub.unsubscribe();
+    this.userCreatedSub.unsubscribe();
     //console.log('app distroyed'); // lo vedo solo nella console del termina/app
   }
 

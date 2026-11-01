@@ -14,7 +14,7 @@
   <tbody>
     <!-- NOTA: CON PIPE ASYNC: fa subscribe automatica e passa il valore a users, e in automatico farà unsubscribe -->
     @if (users$ | async; as users) { 
-      @for (singleUser of users; track singleUser.fiscalCode) {
+      @for (singleUser of users; track singleUser.id) {
         <tr>
           <td>{{singleUser.id}}</td>
           <td>{{singleUser.name}}</td>

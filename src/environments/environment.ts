@@ -1,4 +1,6 @@
 export const environment = {
-    API_USER_URL: 'http://localhost:3000/users', 
+    // API_USER_URL: 'http://localhost:3000/users', // LA PORTA 3000 LA LASCIO CON IL JSON SERVER PER FARE TEST O SIMILI. 
+    // PERO' ORA COLLEGO ANGULAR A VERO WEB SERVER, QUELLO DEL MIO PROGETTO NEST-UMS CHE SI TROVA SULLA PORTA 3001 (RICORDA DI AVVIARE IL SERVER PRIMA ;))
+     API_USER_URL: 'http://localhost:3001/users'
 };
 

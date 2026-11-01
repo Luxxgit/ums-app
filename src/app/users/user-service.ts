@@ -16,7 +16,9 @@ export interface User {
   { providedIn: 'root' }
 )
 export class UserService {
+  
   apiUrl = environment.API_USER_URL; // AGGIUNTO QUANDO SU IMPORT E GETUSERS CON CHIAMATA HTTP!!
+
   userDeleted = new Subject<User>();
   userUpdated = new Subject<User>();
   userCreated = new Subject<User>();

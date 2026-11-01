@@ -27,7 +27,7 @@ import { provideHttpClient } from '@angular/common/http';
   come UsersListComponent o UserFormComponent).
   Colleghi le rotte definite in UsersRoutingModule al sistema di navigazione principale.*/
   providers: [
-    provideHttpClient(), // NOTA: IMPORTATO ANCHE SOPRA,RICORDA!!
+    provideHttpClient(), // NOTA: IMPORTATO ANCHE SOPRA,RICORDA!! import { provideHttpClient } from '@angular/common/http'!!
     provideBrowserGlobalErrorListeners(), // Intercetta gli errori globali nel browser
     provideClientHydration() // Abilita la "Hydration" per Angular SSR (Server-Side Rendering)
   ], 

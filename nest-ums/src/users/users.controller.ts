@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common'; 
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Put } from '@nestjs/common'; 
 import { User } from './entities/user.entity';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
@@ -31,7 +31,7 @@ export class UsersController {
          return this.userService.postUser(user);
     }
     
-    @Patch(':id') // per aggiornare utente specifico
+    @Put(':id') // per aggiornare utente specifico // avevo messo Patch ma uso Put perchè in Angular avevo messo Put come tipo di modifica
         async updateUser(@Param('id', ParseIntPipe) id:number, @Body() userDto: UpdateUserDto): Promise<UserDto>{
         
         return this.userService.upUser(id, userDto);

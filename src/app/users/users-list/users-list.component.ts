@@ -30,9 +30,9 @@ export class UsersListComponent /*implements OnInit*/ {
   ngOnInit () {
       this.users$ = this.userService.getUsers()
   };*/
-  updateUser(user: User): void {
+  /*updateUser(user: User): void {
     this.router.navigate(['users', user.id])
-  }
+  }*/
  //QUANDO L'UTENTE CLICCA IL BOTTONE TRASH NEL COMPONENTE DELLA LISTA:   
   deleteUser(user: User):void {
     this.userService.userDeleted.next(user);
