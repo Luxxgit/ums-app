@@ -45,7 +45,7 @@
     <div class="mb-3">
         <label for="fiscalCode" class="form-label">Fiscal Code</label>
         <!-- per il codice fiscale usiamo un Parametro di HTML5 che si chiama PATTERN + regolar expression per codice fiscale italiano -->
-        <input type="text" #fiscalCode="ngModel" [(ngModel)]="user.fiscalCode" pattern="^([A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST]{1}[0-9LMNPQRSTUV]{2}[A-Z]{1}[0-9LMNPQRSTUV]{3}[A-Z]{1})$|([0-9]{11})$" id="fiscalCode" name="fiscalCode" class="form-control" placeholder="Fiscal code">
+        <input type="text" #fiscalCode="ngModel" [(ngModel)]="user.fiscalCode" required pattern="^([A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST]{1}[0-9LMNPQRSTUV]{2}[A-Z]{1}[0-9LMNPQRSTUV]{3}[A-Z]{1})$|([0-9]{11})$" id="fiscalCode" name="fiscalCode" class="form-control" placeholder="Fiscal code">
          @if(fiscalCode.invalid && (fiscalCode.dirty || fiscalCode.touched)){
         <div class="alert alert-danger">
             <!--{{fiscalCode.errors | json}}-->
