@@ -7,6 +7,7 @@ import { ThemeTogglerComponent } from './theme-toggler/theme-toggler.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
 import { provideHttpClient } from '@angular/common/http';
+import { LoginComponent } from './login/login.component';
 @NgModule({
   declarations: [
     // I componenti tradizionali vanno qui //
@@ -14,8 +15,9 @@ import { provideHttpClient } from '@angular/common/http';
     ThemeTogglerComponent, // Il selettore del tema (es. dark/light)
     NavbarComponent, // La barra di navigazione in alto
     FooterComponent, // Il piè di pagina
+    LoginComponent,
   ], //// <-- Contiene i componenti "globali" o di layout della tua applicazione, ovvero quelli che non appartengono a un sotto-modulo specifico (come UsersModule).
-     // e che comunque appartengono a questo specifico modulo.
+  // e che comunque appartengono a questo specifico modulo.
   imports: [
     //HttpClientModule // USATO NEL CORSO MA DEPRECATO NELLE ULTIME VERSIONI DI ANGULAR!!
     BrowserModule, // Modulo fondamentale di Angular per il browser (fornisce direttive base come *ngIf, *ngFor)
@@ -29,14 +31,13 @@ import { provideHttpClient } from '@angular/common/http';
   providers: [
     provideHttpClient(), // NOTA: IMPORTATO ANCHE SOPRA,RICORDA!! import { provideHttpClient } from '@angular/common/http'!!
     provideBrowserGlobalErrorListeners(), // Intercetta gli errori globali nel browser
-    provideClientHydration() // Abilita la "Hydration" per Angular SSR (Server-Side Rendering)
-  ], 
+    provideClientHydration(), // Abilita la "Hydration" per Angular SSR (Server-Side Rendering)
+  ],
   // <-- Contiene i servizi globali o le configurazioni di sistema fornite tramite le nuove API di Angular (come quelle per l'SSR e la gestione degli errori).
-  bootstrap: [App], 
+  bootstrap: [App],
   // <-- Indica ad Angular qual è il componente da cui deve partire l'applicazione all'avvio.
 })
-export class AppModule {
-}
+export class AppModule {}
 /*
 In sintesi: UsersModule impacchetta e isola tutta la logica di gestione degli utenti,
 mentre AppModule lo "importa" e lo unisce al resto del layout (Navbar, Footer, AppRoutingModule).

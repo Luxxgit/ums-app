@@ -4,6 +4,7 @@ import { UsersListComponent } from './users/users-list/users-list.component';
 import { UserFormComponent } from './users/user-form/user-form.component';
 import { UserDetailsComponent } from './users/user-details/user-details.component';
 import { activateUsersFnGuard } from './users/activate-users-fn-guard';
+import { LoginComponent } from './login/login.component';
 
 const routes: Routes = [{
   path: 'users',
@@ -25,6 +26,10 @@ const routes: Routes = [{
   path: 'users/:id/show',
   component: UserDetailsComponent,
   canActivate: [activateUsersFnGuard]
+},
+{
+  path: 'login',
+  component: LoginComponent
 },
 {
   path: '',
