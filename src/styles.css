@@ -10,7 +10,11 @@ main > .container-fluid, main > .container  {
   -moz-user-select: none;
   user-select: none
 }
-
+app-footer{
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+}
 @media (min-width: 768px) {
   .bd-placeholder-img-lg {
     font-size: 3.5rem

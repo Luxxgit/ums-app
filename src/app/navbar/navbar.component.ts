@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { User } from '../users/user-service';
+import { AuthService } from '../services/auth.service';
+import { Observable } from 'rxjs';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -9,6 +12,21 @@ import { User } from '../users/user-service';
   templateUrl: './navbar.component.html',
 })
 export class NavbarComponent {
-  user: User | null = null;
+
+  public isLoggedIn$: Observable<boolean>;
+  constructor(private authService: AuthService , private router: Router) {
+    this.isLoggedIn$ = authService.isLoggedIn$;
+  }
+
+ login(): void {
+    this.router.navigate(['/login']);
+  }
+  logout() {
+    this.authService.logOut();
+    this.router.navigate(['/'])
+  }
+  signup() {
+    this.router.navigate(['/signup']);
+  }
 
 }

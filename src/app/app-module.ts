@@ -8,6 +8,8 @@ import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
 import { provideHttpClient } from '@angular/common/http';
 import { LoginComponent } from './login/login.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { SignupComponent } from './signup/signup.component';
 @NgModule({
   declarations: [
     // I componenti tradizionali vanno qui //
@@ -16,14 +18,16 @@ import { LoginComponent } from './login/login.component';
     NavbarComponent, // La barra di navigazione in alto
     FooterComponent, // Il piè di pagina
     LoginComponent,
+    SignupComponent,
   ], //// <-- Contiene i componenti "globali" o di layout della tua applicazione, ovvero quelli che non appartengono a un sotto-modulo specifico (come UsersModule).
   // e che comunque appartengono a questo specifico modulo.
   imports: [
     //HttpClientModule // USATO NEL CORSO MA DEPRECATO NELLE ULTIME VERSIONI DI ANGULAR!!
     BrowserModule, // Modulo fondamentale di Angular per il browser (fornisce direttive base come *ngIf, *ngFor)
     AppRoutingModule, // Il modulo con la configurazione delle rotte principali
-    UsersModule, // 👈 IL TUO MODULO DEGLI UTENTI!
-    //UsersComponent // <-- SE Componente Standalone
+    UsersModule,
+    FormsModule,
+    ReactiveFormsModule,
   ], //// <-- Contiene gli altri moduli (NgModule) necessari per far funzionare l'applicazione a livello globale.
   /* Metti a disposizione dell'intera applicazione i componenti esportati da UsersModule (quelli registrati nei suoi exports, 
   come UsersListComponent o UserFormComponent).
