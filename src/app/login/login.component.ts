@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -8,16 +9,17 @@ import { AuthService } from '../services/auth.service';
   styleUrl: './login.component.css',
   templateUrl: './login.component.html',
 })
+
+// CON SIGN-IN intendo IL LOGIN: ho già un account e voglio semplicemente entrare nella mia area riservata
 export class LoginComponent implements OnInit {
   
-  constructor (private auth: AuthService){};
+  constructor (private auth: AuthService, private router: Router){};
 
 
   loginForm: FormGroup = new FormGroup({});
 
   ngOnInit(): void {
-
-    this.loginForm = new FormGroup ({
+      this.loginForm = new FormGroup ({
       email: new FormControl(),
       password: new FormControl()
     })
@@ -27,5 +29,6 @@ export class LoginComponent implements OnInit {
     //console.log(this.loginForm);
     const {email, password} = this.loginForm.value;
     this.auth.signIn(email, password);
+    this.router.navigate(['/']);
   }
 }

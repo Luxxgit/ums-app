@@ -7,6 +7,7 @@ import { User } from './entities/user.entity';
 @Module({
   imports: [TypeOrmModule.forFeature([User])],
   controllers: [UsersController],
-  providers: [UsersService]
+  providers: [UsersService], // qui UsersService nei providers, NON anche in providers di auth.module.ts!!!
+  exports: [UsersService] // DEVO ESPORTARE UserService qui per poterlo usare in auth !!!
 })
 export class UsersModule {}
