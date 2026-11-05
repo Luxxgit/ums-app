@@ -7,7 +7,7 @@ export class UserMapper {
         const userDto = new UserDto();
         userDto.id = user.id;
         userDto.name = user.name;
-        userDto.lastName = user.lastName.toUpperCase();
+        userDto.lastName = user.lastName?.toUpperCase() ?? '';
         userDto.fiscalCode = user.fiscalCode;
         userDto.phone = user.phone;
         userDto.province = user.province;
@@ -17,13 +17,10 @@ export class UserMapper {
         userDto.deleted_at = user.deleted_at;
        return userDto;
     }
-
     // NUOVO METODO: Mappa un array di utenti in un array di Dto
     static mapUsersToUserDtos(users: User[]): UserDto[] {
         return users.map(user => UserMapper.mapUserToUserDto(user));
     }
-
-
     static updateUserEntity(entity: User, updateDto: UpdateUserDto): User {
         if (updateDto.name !== undefined) {
             entity.name = updateDto.name; 
@@ -43,10 +40,9 @@ export class UserMapper {
         if (updateDto.province !== undefined) {
             entity.province = updateDto.province;
         }
-        if (updateDto.passowrd !== undefined) {
-            entity.password = updateDto.passowrd; 
+        if (updateDto.password !== undefined) {
+            entity.password = updateDto.password; 
         }
-
         return entity;
     }
 }

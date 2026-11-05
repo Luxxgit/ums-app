@@ -7,16 +7,17 @@ import { RegisterDto } from './dto/register.dto';
 export class AuthController {
 
     constructor(private readonly authService: AuthService) {}
-    //login() riceverà un body, perchè la richiesta sarà via post // il json inviato sarà loginDto
+    
+    // Risponderà a POST /auth/register
+    @Post('register')
+    async register(@Body() registerDto: RegisterDto) {
+        return this.authService.registerServ(registerDto);
+    }
 
     // Risponderà a POST /auth/login
     @Post('login')
     async login(@Body() loginDto: LoginDto ) {
         return this.authService.loginServ(loginDto);
     }
-// Risponderà a POST /auth/login
-    @Post('register')
-    async register(@Body() registerDto: RegisterDto) {
-        return this.authService.registerServ(registerDto);
-    }
+
 }

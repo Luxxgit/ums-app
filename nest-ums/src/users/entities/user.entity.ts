@@ -6,19 +6,19 @@ export class User {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({length: 64, nullable: false}) 
+    @Column({length: 64, nullable: true}) 
     name: string;
 
-    @Column({nullable: false, length: 64})
+    @Column({length: 64, nullable: true })
     lastName: string;
 
-    @Column({unique: true, nullable: false})
+    @Column({unique: true, nullable: true})
     fiscalCode: string;
 
-    @Column()
+    @Column({length: 16, nullable: true})
     phone: string;
     
-    @Column()
+    @Column({length: 2, nullable: true})
     province: string;
 
     @Column({unique: true, nullable: false})

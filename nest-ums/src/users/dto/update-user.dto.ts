@@ -5,5 +5,5 @@ export class UpdateUserDto {
     readonly phone?: string;
     readonly province?: string;
     readonly email?: string;
-    readonly passowrd?: string;
+    readonly password?: string;
 }

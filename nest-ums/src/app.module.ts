@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
-import { ConfigModule } from '@nestjs/config'; //<---- per leggere le variabili d'amb in file .env
+import { ConfigModule, ConfigService } from '@nestjs/config'; //<---- per leggere le variabili d'amb in file .env
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module';
@@ -9,29 +9,41 @@ import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true, // Fondamentale per renderlo disponibile ovunque
-    }),
-    TypeOrmModule.forRoot ({
+    // Di seguito tolgo dati diretti qui e li prendo da FILE .ENV CON VARIABILI D'AMBIENTE.
+    /*TypeOrmModule.forRoot ({
       type: 'mysql',
       host: 'localhost',
       port: 3306,
       username: 'root',
       password: 'my28sql',
       database: 'ums',
-      //L'array entities serve a dire a TypeORM: "Quali classi del mio codice rappresentano le tabelle del database?".
-      entities: [User], //Devo elencare io a mano le classi dell'array delle Entities, se un modulo non c'è, Entity lo ignorerà
-      //autoLoadEntities: true, //Non elenco qui a mano ma cerca lui nei vari TypeOrmModule.forFeature([...]) le entità.
-      synchronize: true, //l'interruttore principale che fa la magia di aggiornare il database in automatico all'avvio dell'app
-      //Ogni volta che avvii l'applicazione (npm run start:dev), TypeORM legge le tue classi Entity (come User), guarda com'è fatto il database 
-      //in quel momento, e modifica automaticamente la struttura delle tabelle (aggiunge colonne, le rimuove, cambia i tipi di dati)
-      //per farle coincidere perfettamente con il codice. 
-      //⚠️ è VIETATO in Produzione!!!si usano le Migrations di TypeORM per aggiornare il database in modo sicuro e controllato
+      entities: [User]
+    }),*/
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        type: 'mysql',
+        host: configService.get<string>('DATABASE_HOST'),
+        port: configService.get<number>('DATABASE_PORT'),
+        username: configService.get<string>('DATABASE_USER'),
+        password: configService.get<string>('DATABASE_PASSWORD'),
+        database: configService.get<string>('DATABASE_NAME'),
+        entities: [User],
+        //synchronize: true,
+      }),
     }),
     UsersModule,
-    AuthModule
+    AuthModule,
+    ConfigModule.forRoot({
+      isGlobal: true, // Prima di tutto dire se è globale il modulo - Fondamentale per renderlo disponibile ovunque
+      // Poi possiamo definire un file d'ambiente -- vince la variabile d'ambiente rispetto a quella del file.
+      // ES. metto in .env le variabili JWT_SECRET e JWT_EXPIRES_IN e quindi NON SERVE PIU' METTERLE NELL'AUTH.MODULE esplicite con register({}), ma in maniera diversa.
+      envFilePath: '.env',
+
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }

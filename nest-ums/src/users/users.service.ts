@@ -6,10 +6,10 @@ import { UserDto } from './dto/user.dto';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UserMapper } from './dto/UserMappper';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { RegisterDto } from '../auth/dto/register.dto';
 
 @Injectable()
 export class UsersService {
-
     constructor(@InjectRepository(User) private readonly usersRepository: Repository<User>) {}
 
     async findAll(): Promise<UserDto[]> { 
@@ -23,13 +23,19 @@ export class UsersService {
         });
     }
 
+    async findOneByEmail(email: string): Promise<User | null> { //creato da auth.controller per controllo REGISTER() se utente già presente o meno.
+        return this.usersRepository.findOneBy({ //findeOneBy() è un metodo nativo di TypeORM per selezionare es. email:email
+              email,                   
+        });
+    }
+
     async removeUser(id:number): Promise<boolean> {
         const res = await this.usersRepository.delete(id);  //delete()
         //console.log(res); 
         return Boolean(res.affected);
     }
 
-    async postUser(user: CreateUserDto): Promise<UserDto> { 
+    async postUser(user: CreateUserDto | RegisterDto): Promise<UserDto> { 
         const newUser = this.usersRepository.create(user); 
         const created = await this.usersRepository.save(newUser);
 
@@ -53,4 +59,5 @@ export class UsersService {
         return UserMapper.mapUserToUserDto(user);
 
     }
+    
 }

@@ -5,5 +5,5 @@ export class CreateUserDto {
     readonly phone?: string;
     readonly province?: string;
     readonly email: string;
-    readonly passowrd?: string;
+    readonly password?: string;
 }
