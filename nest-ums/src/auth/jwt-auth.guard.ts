@@ -20,19 +20,14 @@ export class JwtAuthGuard implements CanActivate {
         if(!token) {
             throw new UnauthorizedException('Forbidden.')
         }
-
         try {
         const decoded = await this.jwtService.verifyAsync<JwtToken>(token, {secret: this.config.get<string>('JWT_SECRET')}); //ricorda di passare anche la Secret Key se non non funzia!
-       
         request.user = decoded.user;
-       
         return true;
-
         } catch(error) {
             throw new UnauthorizedException('Invalid token');
         }
     }
-
     extractToken(request:any):string | null {
         const header = request.headers.authorization; //se ritornano token in header -->Authorization (impostato in EchoDB in ambiente come Bearer-> ritorna Bearer-sapzio-token)
         if(header) {
@@ -43,8 +38,8 @@ export class JwtAuthGuard implements CanActivate {
         } 
         return request.cookies?.jwt || null;
     }
+    //Quel request è proprio l'oggetto della richiesta HTTP in arrivo che il client (che sia EchoAPI, Postman o la tua app Angular) ha appena spedito al server.
 }
-
 /* ///////// context: quando una richiesta arriva a una Guard, NestJS le passa un oggetto chiamato context (di tipo ExecutionContext). 
 Questo oggetto è una specie di  "scatola nera" che sa tutto sull'esecuzione corrente.
 

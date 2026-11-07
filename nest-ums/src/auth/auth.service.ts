@@ -10,6 +10,7 @@ import { UserDto } from '../users/dto/user.dto';
 interface JwtUserData {
     email: string;
     name: string;
+    lastName: string;
 }
 export interface JwtToken {
     access_token:string;
@@ -59,6 +60,7 @@ export class AuthService {
             user: {
                 email: user.email,
                 name: user.name,
+                lastName: user.lastName
                 //lastName: user.lastName
             }
         }

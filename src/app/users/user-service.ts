@@ -1,7 +1,8 @@
-import { HttpClient, HttpClientCommonOptions } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, finalize, Observable, Subject, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { AuthService } from '../services/auth.service';
 
 export interface User {
   id: number;
@@ -16,6 +17,10 @@ export interface User {
   { providedIn: 'root' }
 )
 export class UserService {
+
+  constructor(private http: HttpClient, private auth:AuthService) {
+    this.usersSubject.next(true);
+  }
   
   apiUrl = environment.API_USER_URL; // AGGIUNTO QUANDO SU IMPORT E GETUSERS CON CHIAMATA HTTP!!
 
@@ -25,22 +30,28 @@ export class UserService {
 
   public usersSubject = new BehaviorSubject<boolean>(false); 
 
+  // Questo metodo fa una cosa fondamentale: prepara il "passaporto" che Angular deve allegare alle chiamate HTTP
+  // quando vuole parlare con una rotta protetta del backend.
+  protected getAuthHeaders () {
+    const token = this.auth.getToken();//vedi da auth-service: prende il token dal localStorage//Passo header dopo this.apiUrl nelle chiamate qui sotto.
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    })
+  }
+
   users: User[] = []; 
 
-  constructor(private http: HttpClient) {
-    this.usersSubject.next(true);
-  }
   getUsers(): Observable<User[]> {
-    return this.http.get<User[]>(this.apiUrl);
+    return this.http.get<User[]>(this.apiUrl, {headers: this.getAuthHeaders()});
   }
 
   getUser(id: number): Observable<User | null>  {
-    return this.http.get<User>(this.apiUrl + '/' + id) 
+    return this.http.get<User>(this.apiUrl + '/' + id, {headers: this.getAuthHeaders()}) 
 
   }
 
   deleteUser(user: User): Observable<void> {
-    return this.http.delete<void>(this.apiUrl + '/' + user.id)
+    return this.http.delete<void>(this.apiUrl + '/' + user.id, {headers: this.getAuthHeaders()})
     .pipe(
       tap(() => {
         this.usersSubject.next(true);
@@ -49,7 +60,7 @@ export class UserService {
   }
 
   updateUser(user: User): Observable<User> {
-    return this.http.put<User>(this.apiUrl + '/' + user.id, user).pipe(
+    return this.http.put<User>(this.apiUrl + '/' + user.id, user, {headers: this.getAuthHeaders()}).pipe(
       tap(() => {
         this.usersSubject.next(true);
       })
@@ -57,7 +68,7 @@ export class UserService {
   }
 
   createUser(user: User): Observable<User> {
-    return this.http.post<User>(this.apiUrl, user).pipe(
+    return this.http.post<User>(this.apiUrl, user, {headers: this.getAuthHeaders()}).pipe(
       tap(() => {
         this.usersSubject.next(true);
       })

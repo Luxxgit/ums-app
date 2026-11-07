@@ -25,10 +25,12 @@ export class LoginComponent implements OnInit {
     })
   }
 
-  login() {
+  async login(): Promise<void> {
     //console.log(this.loginForm);
     const {email, password} = this.loginForm.value;
-    this.auth.signIn(email, password);
+    this.auth.signIn(email, password).subscribe(res  => {
+      this.router.navigateByUrl('');
+    });
     this.router.navigate(['/']);
   }
 }
