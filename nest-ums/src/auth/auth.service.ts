@@ -6,14 +6,24 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { UserDto } from '../users/dto/user.dto';
 
-
+//metto interfaccia che poi uso qui e importo in JWT-AUTH.GUARDS.TS
+interface JwtUserData {
+    email: string;
+    name: string;
+}
+export interface JwtToken {
+    access_token:string;
+    expires_in: number,
+    user: JwtUserData;
+}
 @Injectable()
 export class AuthService {
     constructor(
         private readonly usersService: UsersService,
         private readonly jwtService: JwtService) { }
-    async registerServ(registerDto: RegisterDto) {
-        if (typeof registerDto.email === 'undefined') {
+
+    async registerServ(registerDto: RegisterDto): Promise<JwtToken> {
+        if (!registerDto.email) {
             throw new ConflictException('Wrong email');
         }
         //return []; //Prima cosa per registrazione effettiva è verificare se l'utente esiste già // creiamo metodo per cercare user tramite email.
@@ -21,7 +31,7 @@ export class AuthService {
         if (userExists) {
             throw new ConflictException('User email already taken.');
         }
-        if (typeof registerDto.password === 'undefined') {
+        if (!registerDto.password) {
             throw new ConflictException('Wrong password');
         }
         const hashedPassword = await bcrypt.hash(registerDto.password, 12);
@@ -42,7 +52,7 @@ export class AuthService {
         const exp = tokenData['exp'] * 1000 - new Date().getTime();
         return { access_token, exp };
     }
-    private generatePayload(access_token: string, exp: number, user: UserDto) {
+    private generatePayload(access_token: string, exp: number, user: UserDto): JwtToken  {
         return {
             access_token,
             expires_in: exp,
@@ -53,15 +63,20 @@ export class AuthService {
             }
         }
     }
-    async loginServ(loginDto: LoginDto) {
+
+    async loginServ(loginDto: LoginDto): Promise<JwtToken> {
         const user = await this.usersService.findOneByEmail(loginDto.email);
+
         if (!user) {
             throw new UnauthorizedException('Invalid credentials');
         }
+
         const isMatch = await bcrypt.compare(loginDto.password, user.password)
+
         if (!isMatch) {
             throw new UnauthorizedException('Invalid credentials');
         }
+        
         const { access_token, exp } = this.generateToken(user);
         const returnPayload = this.generatePayload(access_token, exp, user);
         return returnPayload;

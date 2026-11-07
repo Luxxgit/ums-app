@@ -1,11 +1,13 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ConfigService } from '@nestjs/config'; // 1. Importa il ConfigService
+import cookieParser from 'cookie-parser'; // Devo importare cookie parser per parsificare i cookie, vedi auth.controller.ts
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule , { 
     //cors: true;
     cors: {
+      credentials: true, //posso inviare anche cookie nella cross-origin-resource-shering (cors) dove di regola non potremmo mandare cookie che non appartengono a dominio, porta, protocollo.
       origin: 'http://localhost:4200',
       methods: ['GET', 'PATCH' , 'PUT', 'POST', 'DELETE']
     }
@@ -19,7 +21,7 @@ async function bootstrap() {
   // 3. Leggi la variabile PORT dal file .env (se non la trova, usa 3000 come riserva)
   const port = configService.get<number>('PORT') ?? 3000;
 
-
+  app.use(cookieParser());
   await app.listen(port);
 }
 void bootstrap();

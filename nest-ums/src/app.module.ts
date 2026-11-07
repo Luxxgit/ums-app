@@ -18,7 +18,10 @@ import { AuthModule } from './auth/auth.module';
       password: 'my28sql',
       database: 'ums',
       entities: [User]
-    }),*/
+    }),*/////// NOTA: se vuoi usare le variabili d'ambiente tramite il ConfigService, 
+    /////////// NON puoi usare register o forRoot normali, ma DEVI usare per forza le versioni Async. Perchè i file di configurazione (.env) e il ConfigService 
+    /////////// non sono immediatamente disponibili: quindi dico di aspettare che il ConfigService sia pronto e abbia letto il file .env 
+    /////////// e poi prendo le gredenziali e cofigura il modulo TypeORM  o JWT
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

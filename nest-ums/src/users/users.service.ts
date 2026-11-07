@@ -61,3 +61,7 @@ export class UsersService {
     }
     
 }
+
+/* NOTA: Quando scrivi this.usersRepository.findOneBy(...), TypeORM traduce quella chiamata in una vera query SQL
+ (sotto il cofano parte una richiesta simile a SELECT * FROM user WHERE email = ?). Il server deve uscire, 
+ parlare con il database (che magari è su un altro server o su disco) e aspettare che risponda.*/
