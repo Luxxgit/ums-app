@@ -13,12 +13,14 @@ import { Router } from '@angular/router';
 // PER IL signUp usiamo il FORM BUILDER. SEMPRE UN REACTIVE FORM, ma invece che creare un FormGroup come in login, INIETTIAMO IL FORM BUILDER!!!
 // indichiamo con esso gli elementi che andiamo ad aggiungere al form e vincolare  nell'html col componente, ma anche passare dei validatori.
 export class SignupComponent implements OnInit {
+
   public signupForm: FormGroup;
+  
   constructor(private authService:AuthService, private formBuilder:FormBuilder, private router: Router ) {
 
     this.signupForm = formBuilder.group({
       //il primo valore è quello di default, poi possiamo passare dei Validatori, da importare (Validators.email, Validators.max).
-      // Quando + di uno mettere in array!!!
+      // Quando + di uno mettere in array!!! //username, email, password si riferiscono al nome della direttiva nel form **formControlName**!!
       username: ['', [Validators.required, Validators.minLength(4)]], 
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]]
@@ -38,10 +40,11 @@ export class SignupComponent implements OnInit {
   signup() {
     if(this.signupForm.valid) {
       const {username, email, password} = this.signupForm.value;
-      this.authService.signUp(username, email, password);
-      this.router.navigate(['/']);
+      this.authService.signUp(username, email, password).subscribe(res => {
+        this.router.navigateByUrl('')
+      })
+      //this.router.navigate(['/']);
     }
-
   }
 }
 

@@ -32,26 +32,29 @@ export class UserService {
 
   // Questo metodo fa una cosa fondamentale: prepara il "passaporto" che Angular deve allegare alle chiamate HTTP
   // quando vuole parlare con una rotta protetta del backend.
-  protected getAuthHeaders () {
+  //UNA VOLTA MESSO L'INTERCEPTOR, POSSO RIPULIRE
+  /*protected getAuthHeaders () {
     const token = this.auth.getToken();//vedi da auth-service: prende il token dal localStorage//Passo header dopo this.apiUrl nelle chiamate qui sotto.
     return new HttpHeaders({
       Authorization: `Bearer ${token}`
     })
-  }
+  }*/
 
   users: User[] = []; 
 
   getUsers(): Observable<User[]> {
-    return this.http.get<User[]>(this.apiUrl, {headers: this.getAuthHeaders()});
+    //return this.http.get<User[]>(this.apiUrl, {headers: this.getAuthHeaders()});
+    //UNA VOLTA MESSO L'INTERCEPTOR, POSSO RIPULIRE LE CHIAMATE DALLA PARTE {headers:......}
+    return this.http.get<User[]>(this.apiUrl);
   }
 
   getUser(id: number): Observable<User | null>  {
-    return this.http.get<User>(this.apiUrl + '/' + id, {headers: this.getAuthHeaders()}) 
+    return this.http.get<User>(this.apiUrl + '/' + id) 
 
   }
 
   deleteUser(user: User): Observable<void> {
-    return this.http.delete<void>(this.apiUrl + '/' + user.id, {headers: this.getAuthHeaders()})
+    return this.http.delete<void>(this.apiUrl + '/' + user.id)
     .pipe(
       tap(() => {
         this.usersSubject.next(true);
@@ -60,7 +63,7 @@ export class UserService {
   }
 
   updateUser(user: User): Observable<User> {
-    return this.http.put<User>(this.apiUrl + '/' + user.id, user, {headers: this.getAuthHeaders()}).pipe(
+    return this.http.put<User>(this.apiUrl + '/' + user.id, user).pipe(
       tap(() => {
         this.usersSubject.next(true);
       })
@@ -68,7 +71,7 @@ export class UserService {
   }
 
   createUser(user: User): Observable<User> {
-    return this.http.post<User>(this.apiUrl, user, {headers: this.getAuthHeaders()}).pipe(
+    return this.http.post<User>(this.apiUrl, user).pipe(
       tap(() => {
         this.usersSubject.next(true);
       })

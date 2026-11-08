@@ -9,7 +9,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 //Dopo aver impostato IL FILE DI AUTH-GUARD--> AUTH-->jwt.auth.guard.ts, qui USO DECORATORE per USARE LE GUARDS: @UserGuards, con la nostra GUARD:classe JwtAuthGuard.
 //RICORDARSI DI IMPORTARE in users.module.ts, tra i providers, AuthService!! + mettere anceh JwtService (se no non li posso iniettare!)
 @Controller('users')
-@UseGuards(JwtAuthGuard) //BASTA QUESTO: se non passo il token o il token è invalido, nessuna rotta può essere navigata!!! Testo con EchoDB.
+@UseGuards(JwtAuthGuard) //BASTA QUESTO: se non passo il token o il token è invalido, dalla jwt-auth-guard ricevo un FALSE, che non mi sblocca le rotte.
 export class UsersController {
     constructor(private readonly userService: UsersService) {}
     

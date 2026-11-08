@@ -6,10 +6,11 @@ import { UsersModule } from './users/users-module';
 import { ThemeTogglerComponent } from './theme-toggler/theme-toggler.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { LoginComponent } from './login/login.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SignupComponent } from './signup/signup.component';
+import { authInterceptor } from './services/auth-interceptor';
 @NgModule({
   declarations: [
     // I componenti tradizionali vanno qui //
@@ -33,7 +34,10 @@ import { SignupComponent } from './signup/signup.component';
   come UsersListComponent o UserFormComponent).
   Colleghi le rotte definite in UsersRoutingModule al sistema di navigazione principale.*/
   providers: [
-    provideHttpClient(), // NOTA: IMPORTATO ANCHE SOPRA,RICORDA!! import { provideHttpClient } from '@angular/common/http'!!
+    //provideHttpClient(), // NOTA: IMPORTATO ANCHE SOPRA,RICORDA!! import { provideHttpClient } from '@angular/common/http'!!
+    provideHttpClient(
+      withInterceptors([authInterceptor])
+    ),
     provideBrowserGlobalErrorListeners(), // Intercetta gli errori globali nel browser
     provideClientHydration(), // Abilita la "Hydration" per Angular SSR (Server-Side Rendering)
   ],

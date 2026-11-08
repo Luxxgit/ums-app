@@ -15,7 +15,6 @@ export class LoginComponent implements OnInit {
   
   constructor (private auth: AuthService, private router: Router){};
 
-
   loginForm: FormGroup = new FormGroup({});
 
   ngOnInit(): void {
@@ -24,13 +23,15 @@ export class LoginComponent implements OnInit {
       password: new FormControl()
     })
   }
-
-  async login(): Promise<void> {
+  //Il mondo RxJS (con le .subscribe) che sto usando: qui non metto prima async perchè La funzione .subscribe() gestisce già tutto da sola in modo asincrono tramite i flussi. 
+  //Non ha bisogno di async o await davanti.
+  //Il mondo JavaScript Moderno (con async / await e le Promise): Si usa quando scrivi codice sequenziale con la parola chiave await.
+  login() {
     //console.log(this.loginForm);
     const {email, password} = this.loginForm.value;
     this.auth.signIn(email, password).subscribe(res  => {
       this.router.navigateByUrl('');
     });
-    this.router.navigate(['/']);
+    //this.router.navigate(['/']);
   }
 }
