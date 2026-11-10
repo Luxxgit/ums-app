@@ -61,22 +61,22 @@ export class AuthService {
                 email: user.email,
                 name: user.name,
                 lastName: user.lastName
-                //lastName: user.lastName
             }
         }
     }
 
     async loginServ(loginDto: LoginDto): Promise<JwtToken> {
+        
         const user = await this.usersService.findOneByEmail(loginDto.email);
 
         if (!user) {
-            throw new UnauthorizedException('Invalid credentials');
+            throw new UnauthorizedException('Invalid credentials - wrong email!');
         }
 
         const isMatch = await bcrypt.compare(loginDto.password, user.password)
 
         if (!isMatch) {
-            throw new UnauthorizedException('Invalid credentials');
+            throw new UnauthorizedException('Invalid credentials - wrong password!');
         }
         
         const { access_token, exp } = this.generateToken(user);

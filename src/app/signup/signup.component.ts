@@ -11,7 +11,6 @@ import Swal from 'sweetalert2';
   styleUrl: './signup.component.css',
   templateUrl: './signup.component.html',
 })
-// CON SIGN-UP intendo REGISTRAZIONE: creo account per la prima volta.
 // PER IL signUp usiamo il FORM BUILDER. SEMPRE UN REACTIVE FORM, ma invece che creare un FormGroup come in login, INIETTIAMO IL FORM BUILDER!!!
 // indichiamo con esso gli elementi che andiamo ad aggiungere al form e vincolare  nell'html col componente, ma anche passare dei validatori.
 export class SignupComponent implements OnInit {
@@ -50,7 +49,6 @@ export class SignupComponent implements OnInit {
         next: () => {
           this.router.navigateByUrl('');
         },
-
         //Qui ************uso libreria alternativa a MatSnackBar, ovvero SWEETALERT2 **************
         error: (error => Swal.fire({
           title: 'Error!',

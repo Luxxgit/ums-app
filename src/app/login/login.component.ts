@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-login',
@@ -12,13 +14,13 @@ import { Router } from '@angular/router';
 
 // CON SIGN-IN intendo IL LOGIN: ho già un account e voglio semplicemente entrare nella mia area riservata
 export class LoginComponent implements OnInit {
-  
-  constructor (private auth: AuthService, private router: Router){};
+
+  constructor(private auth: AuthService, private router: Router) { };
 
   loginForm: FormGroup = new FormGroup({});
 
   ngOnInit(): void {
-      this.loginForm = new FormGroup ({
+    this.loginForm = new FormGroup({
       email: new FormControl(),
       password: new FormControl()
     })
@@ -27,11 +29,28 @@ export class LoginComponent implements OnInit {
   //Non ha bisogno di async o await davanti.
   //Il mondo JavaScript Moderno (con async / await e le Promise): Si usa quando scrivi codice sequenziale con la parola chiave await.
   login() {
-    //console.log(this.loginForm);
-    const {email, password} = this.loginForm.value;
-    this.auth.signIn(email, password).subscribe(res  => {
-      this.router.navigateByUrl('');
+    console.log(this.loginForm);
+
+    const { email, password } = this.loginForm.value;
+    this.auth.signIn(email, password).subscribe({
+      next: () => {
+        this.router.navigateByUrl('');
+      },
+      //Qui ************uso libreria alternativa a MatSnackBar, ovvero SWEETALERT2 **************
+      error: (error => Swal.fire({
+        title: 'Error!',
+        text: error.message,
+        icon: 'error',
+        confirmButtonText: 'Close'
+      }))
     });
-    //this.router.navigate(['/']);
+
   }
 }
+
+/* pre gestione errori con Interceptor - SweetAlert 
+ const {email, password} = this.loginForm.value;
+    this.auth.signIn(email, password).subscribe(res  => {
+    this.router.navigateByUrl(''); });
+  }
+>*/
