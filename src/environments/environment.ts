@@ -1,7 +1,10 @@
 export const environment = {
-    // API_USER_URL: 'http://localhost:3000/users', // LA PORTA 3000 LA LASCIO CON IL JSON SERVER PER FARE TEST O SIMILI. 
-    // PERO' ORA COLLEGO ANGULAR A VERO WEB SERVER, QUELLO DEL MIO PROGETTO NEST-UMS CHE SI TROVA SULLA PORTA 3001 (RICORDA DI AVVIARE IL SERVER PRIMA ;))
      API_USER_URL: 'http://localhost:3001/users',
      API_AUTH_URL: 'http://localhost:3001/auth/'
 };
+//Sostituisco il link con quello dell'indirizzo pubblico del tuo backend NestJS. su AWS vedi Elastic Beanstalk-EC2 - Environment overview
+//Domain: nestjsapp.eu-west-r.elasticbeanstalk.com ESEMPIO
+//API_USER_URL: 'nestjsapp.eu-west-r.elasticbeanstalk.com/users',
+//API_AUTH_URL: 'nestjsapp.eu-west-r.elasticbeanstalk.com/auth/'
 
+//MEGLIO ANCORA CON PROTOCOLLO DINAMICO:  window.location.protocol + '//nestjsapp.eu-west-3.elasticbeanstalk.com/auth/
