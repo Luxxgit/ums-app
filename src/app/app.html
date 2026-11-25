@@ -1,0 +1,16 @@
+<header>
+    <app-navbar></app-navbar>
+</header>
+<!-- Begin page content -->
+<main class="flex-shrink-0">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+            <!-- punto d'ingresso per i componenti che gli diciamo di mostrare -->
+            <router-outlet></router-outlet>
+            </div>
+        </div>
+    </div>
+</main>
+<app-theme-toggler></app-theme-toggler>
+<app-footer></app-footer>
