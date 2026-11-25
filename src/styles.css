@@ -1,7 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 /* from examples sticky-footer-navbar boostrap */
 main > .container-fluid, main > .container  {
-  padding: 100px 15px 0;
+  padding: 150px 15px 0;
 }
 .bd-placeholder-img {
   font-size: 1.125rem;
