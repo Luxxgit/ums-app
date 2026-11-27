@@ -1,6 +1,6 @@
 export const environment = {
-     API_USER_URL: 'http://localhost:3001/users',
-     API_AUTH_URL: 'http://localhost:3001/auth/'
+     API_USER_URL: 'https://nest-ums-app.onrender.com/users',
+     API_AUTH_URL: 'https://nest-ums-app.onrender.com/auth/'
 };
 //Sostituisco il link con quello dell'indirizzo pubblico del tuo backend NestJS. su AWS vedi Elastic Beanstalk-EC2 - Environment overview
 //Domain: nestjsapp.eu-west-r.elasticbeanstalk.com ESEMPIO
