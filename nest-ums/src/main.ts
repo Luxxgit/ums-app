@@ -21,6 +21,7 @@ async function bootstrap() {
   const port = configService.get<number>('PORT') ?? 3000;
   app.use(cookieParser());
   await app.listen(port);
+  // Se vorrò uniformare con env.process, tolgo: const port = configService.get<number>('PORT') ?? 3000; e aggiorno:await app.listen(process.env.PORT ?? 3001);
 }
 bootstrap();
 
