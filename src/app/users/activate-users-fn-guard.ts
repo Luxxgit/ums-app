@@ -12,7 +12,7 @@ export const activateUsersFnGuard: CanActivateFn = (route:ActivatedRouteSnapshot
   } else {
     //const router = inject(Router); reactivate AFTER TEST ONLINE
     //router.navigate(['login']);
-    //return false;
+    //return false;  
     return true;
   }
 };
