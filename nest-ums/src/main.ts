@@ -5,12 +5,16 @@ import cookieParser from 'cookie-parser'; // Devo importare cookie parser per pa
 // per CORS invece di usare configService uso process.env, perchè process.env è nativo, velocissimo, non ha bisogno di dipendenze
 // ed è l'unico utilizzabile prima che NestJS sia completamente avviato.
 async function bootstrap() {
+  const corsOrigins = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',').map((url) => url.trim()).filter(Boolean)
+    : 'http://localhost:4200';
+    
   const app = await NestFactory.create(AppModule , { 
     //abilito il corse se no per motivi di sicurezza non mi fa il delete da localhost4200 con server su 3001
     //cors: true;
     cors: {
       credentials: true, //posso inviare anche cookie nella cross-origin-resource-shering (cors) dove di regola non potremmo mandare cookie che non appartengono a dominio, porta, protocollo.
-      origin: process.env.CORS_ORIGIN || 'http://localhost:4200',
+      origin: corsOrigins,
       methods: process.env.CORS_METHODS || ['GET', 'PATCH' , 'PUT', 'POST', 'DELETE'],
     },
   
