@@ -32,7 +32,7 @@ import { AuthModule } from './auth/auth.module';
         port: configService.get<number>('DATABASE_PORT'),
         username: configService.get<string>('DATABASE_USER'),
         password: configService.get<string>('DATABASE_PASSWORD'),
-        database: configService.get<string>('DATABASE_NAME'),
+        database: configService.get<string>('DATABASsE_NAME'),
         entities: [User],
         synchronize: true,
         ssl: { rejectUnauthorized: false }
