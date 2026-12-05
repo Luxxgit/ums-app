@@ -10,6 +10,16 @@ export class JwtAuthGuard implements CanActivate {
 
     async canActivate(context: ExecutionContext): Promise<boolean> {
        
+        //// !!!!!!!!!!!!!!  Bypass temporaneo per test online: rimuovere o impostare a false dopo i test
+        if (this.config.get<string>('DISABLE_AUTH_FOR_TEST') === 'true') {
+            const request = context.switchToHttp().getRequest();
+            request.user = request.user ?? ({
+                id: 1,
+                role: 'admin',
+            } as unknown as JwtToken['user']);
+            return true;
+        }
+
         const request = context.switchToHttp().getRequest();
         const token = this.extractToken(request);
         

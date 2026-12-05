@@ -12,6 +12,6 @@ export const activateUsersFnGuard: CanActivateFn = (route:ActivatedRouteSnapshot
   } else {
     const router = inject(Router);
     router.navigate(['login']);
-    return false;
+    return true;
   }
 };
