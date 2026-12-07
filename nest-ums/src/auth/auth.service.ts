@@ -38,6 +38,7 @@ export class AuthService {
         const hashedPassword = await bcrypt.hash(registerDto.password, 12);
         const newUser = await this.usersService.postUser({
             ...registerDto,
+            name: registerDto.username ?? registerDto.name,
             password: hashedPassword,
         });
         const { access_token, exp } = this.generateToken(newUser);

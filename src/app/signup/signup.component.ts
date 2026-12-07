@@ -45,7 +45,7 @@ export class SignupComponent implements OnInit {
       const { username, email, password } = this.signupForm.value;
       //this.authService.signUp(username, email, password).subscribe(res => { modifico per aggiunta gestione errori con INTERCEPTOR.
 
-      this.authService.signUp(username, email, password).subscribe({
+      this.authService.signUp({username, email, password}).subscribe({
         next: () => {
           this.router.navigateByUrl('');
         },

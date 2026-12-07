@@ -1,7 +1,7 @@
 import { Component , EventEmitter, OnInit, Output, Input, inject} from '@angular/core';
 import { User, UserService } from '../user-service';
 import { Router } from '@angular/router';
-import { Observable, of, Subscribable, Subscription } from 'rxjs';
+import { filter, Observable, of, Subscribable, Subscription, switchMap } from 'rxjs';
 
 @Component({ 
   selector: 'app-users-list',
@@ -10,10 +10,20 @@ import { Observable, of, Subscribable, Subscription } from 'rxjs';
   templateUrl: './users-list.component.html',
 })
 export class UsersListComponent  {
-  users$: Observable<User[]> = of([]);
-  loadUsers: Subscription;
+  
+  private userService = inject(UserService);
 
-  constructor(private userService:UserService, private router: Router) {
+  users$: Observable<User[]> = this.userService.usersSubject.pipe(
+    filter((shouldLoad) => shouldLoad),
+    switchMap(() => this.userService.getUsers())
+  );
+  
+  deleteUser(user: User):void {
+    this.userService.userDeleted.next(user);
+  }
+  /* OLD METHOD, NOT OK,  FIXED users$: Observable<User[]> = of([]);
+  loadUsers: Subscription;
+  constructor(private userService:UserService) {
     //this.users$ = this.userService.getUsers(); non mi serve più qui diretta, faccio fare al behaviorsubject!!!!!!
     this.loadUsers= this.userService.usersSubject.subscribe(res => {
       if(res) {
@@ -21,8 +31,6 @@ export class UsersListComponent  {
       }
     })
     
-  }
-  deleteUser(user: User):void {
-    this.userService.userDeleted.next(user);
-  }
+  }*/
+
 }

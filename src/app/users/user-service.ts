@@ -53,7 +53,7 @@ export class UserService {
 
   }
 
-  deleteUser(user: User): Observable<void> {
+  deleteUserHttp(user: User): Observable<void> {
     return this.http.delete<void>(this.apiUrl + '/' + user.id)
     .pipe(
       tap(() => {

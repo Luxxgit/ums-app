@@ -6,13 +6,15 @@ import { jwtDecode, JwtPayload } from 'jwt-decode'
 
 export interface UserData {
     email: string;
-    name: string;
-    lastName: string;
+    username: string;
+    lastName?: string;
+    name?: string;
 }
 export interface UserAuthData {
     email: string;  //email e password non opzionali perchè ne abbiamo bisogno sia per signIn che per signUp
     name?: string;
     lastName?: string;
+    username?: string;
     password: string;
 }
 export interface JwtToken {
@@ -57,9 +59,13 @@ export class AuthService {
             }));
     }
 
-    signUp(email: string, password: string, name: string): Observable<UserData> {
+    /*signUp(username: string, email: string, password: string): Observable<UserData> {
         // 1. Fa la richiesta POST al backend NestJS (es. http://localhost:3001/auth/login)
-        return this.getUserAuth({email, name, password} , 'register');
+        return this.getUserAuth({email, username, password} , 'register');
+    }*/
+   signUp(credentials: {username: string, email: string, password: string}): Observable<UserData> {
+        // 1. Fa la richiesta POST al backend NestJS (es. http://localhost:3001/auth/login)
+        return this.getUserAuth(credentials , 'register');
     }
 
     logOut(): void {

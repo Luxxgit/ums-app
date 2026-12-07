@@ -1,1 +1,5 @@
 .nav-link.active {border-bottom: 2px dotted #0d6efd;}
+@media screen and (min-width: 768px){
+    ul.navbar-nav {margin-right:2rem}
+    .welcomebox {margin-top:1.5rem;}
+}

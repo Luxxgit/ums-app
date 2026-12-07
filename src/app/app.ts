@@ -30,7 +30,7 @@ export class App implements OnDestroy{
       });
       this.userCreatedSub = this.userService.userCreated.subscribe( user => {
         this.onCreateUser(user);
-        console.log('user deleted');
+        console.log('user created');
       });
   }
   ngOnDestroy(): void {
@@ -41,7 +41,7 @@ export class App implements OnDestroy{
   }
 
   onDeleteUser(user:User):void {
-    this.userService.deleteUser(user).subscribe(console.log)
+    this.userService.deleteUserHttp(user).subscribe(console.log)
   }
 
   onCreateUser(user: User): void {
