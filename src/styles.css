@@ -11,7 +11,7 @@ main > .container-fluid, main > .container  {
   user-select: none
 }
 app-footer{
-    position: absolute;
+    position: fixed;
     width: 100%;
     bottom: 0;
 }

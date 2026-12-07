@@ -8,35 +8,45 @@
         <input type="hidden" name="id" [(ngModel)] = "user.id">
         <label for="name" class="form-label">Name</label>
         <!-- hidden che passa l'id del form -->
-        <input type="text" #nameForm = "ngModel" required [(ngModel)]="user.name"  id="name" name="name" class="form-control"  minlength="4"   placeholder="User name">
+        <input type="text" #nameForm = "ngModel" [(ngModel)]="user.name"  id="name" name="name" class="form-control" placeholder="User name" required minlength="2" >
         @if(nameForm.invalid && (nameForm.dirty || nameForm.touched)){
         <div class="alert alert-danger">
             <!--{{nameForm.errors | json}}-->
             @if(nameForm.errors?.['required']){
-            <div>Name is required</div>
+            <div>Name is required.</div>
             }
             @if(nameForm.errors?.['minlength']){
-            <div>Name length must be at least 4 chars</div>
+            <div>Name length must be at least 2 chars.</div>
             }
         </div>
         }
     </div>
     <div class="mb-3">
         <label for="lastName" class="form-label">Last Name</label>
-        <input type="text" [(ngModel)]="user.lastName"  id="lastName" name="lastName" class="form-control" placeholder="User surname">
+        <input type="text" #lastNameForm = "ngModel" [(ngModel)]="user.lastName"  id="lastName" name="lastName" class="form-control" placeholder="User surname" required minlength="2">
+        @if(lastNameForm.invalid && (lastNameForm.dirty || lastNameForm.touched)) {
+        <div class="alert alert-danger">
+            @if(lastNameForm.errors?.['required']){
+                <div>Last name is required.</div>
+            }
+            @if(lastNameForm.errors?.['minlength']){
+                <div>Last name length must be at least 2 chars.</div>
+            }
+        </div>
+        }
     </div>
     <div class="mb-3">
         <label for="email" class="form-label">Email</label>
         <!-- in email non mettto minlenght ovviam ma direttiva email per verifica email di Angular -->
-        <input type="email" #emailForm = "ngModel" email required [(ngModel)]="user.email" id="email" name="email" class="form-control" placeholder="johndoe@gmail.com">
+        <input type="email" #emailForm = "ngModel" [(ngModel)]="user.email" id="email" name="email" class="form-control" placeholder="johndoe@gmail.com"  email required>
         @if(emailForm.invalid && (emailForm.dirty || emailForm.touched)){
         <div class="alert alert-danger">
             <!--{{emailForm.errors | json}}-->
              @if(emailForm.errors?.['required']){
-            <div>Email is required</div>
+            <div>Email is required.</div>
             }
             @if(emailForm.errors?.['email']){
-            <div>Email not valid</div>
+            <div>Email not valid.</div>
             }
         </div>
         }
@@ -44,15 +54,16 @@
     <div class="mb-3">
         <label for="fiscalCode" class="form-label">Fiscal Code</label>
         <!-- per il codice fiscale usiamo un Parametro di HTML5 che si chiama PATTERN + regolar expression per codice fiscale italiano -->
-        <input type="text" #fiscalCode="ngModel" [(ngModel)]="user.fiscalCode" required pattern="^([A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST]{1}[0-9LMNPQRSTUV]{2}[A-Z]{1}[0-9LMNPQRSTUV]{3}[A-Z]{1})$|([0-9]{11})$" id="fiscalCode" name="fiscalCode" class="form-control" placeholder="Fiscal code">
-         @if(fiscalCode.invalid && (fiscalCode.dirty || fiscalCode.touched)){
+        <input type="text" #fiscalCodeForm="ngModel" [(ngModel)]="user.fiscalCode" id="fiscalCode" name="fiscalCode" class="form-control" placeholder="Fiscal code" required 
+        pattern="^([A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST]{1}[0-9LMNPQRSTUV]{2}[A-Z]{1}[0-9LMNPQRSTUV]{3}[A-Z]{1})$|([0-9]{11})$" (ngModelChange)="user.fiscalCode = ($event || '').toUpperCase()">
+         @if(fiscalCodeForm.invalid && (fiscalCodeForm.dirty || fiscalCodeForm.touched)){
         <div class="alert alert-danger">
-            <!--{{fiscalCode.errors | json}}-->
-            @if(fiscalCode.errors?.['required']){
-            <div>Email is required</div>
+            <!--{{fiscalCodeForm.errors | json}}-->
+            @if(fiscalCodeForm.errors?.['required']){
+            <div>Fiscal code is required.</div>
             }
-            @if(fiscalCode.errors?.['pattern']){
-            <div>Fiscal code not valid</div>
+            @if(fiscalCodeForm.errors?.['pattern']){
+            <div>Fiscal code not valid.</div>
             }
         </div>
         }
