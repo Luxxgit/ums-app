@@ -1,47 +1,67 @@
 <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-    <div class="container">
-    <a class="navbar-brand" href="#">UMS app</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
-        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarCollapse">
-        <ul class="navbar-nav ms-auto mb-2 mb-md-0 mt-md-4 gap-5  mr-md-4">
-            <li class="nav-item">
-                <a [routerLink]="['users']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link" aria-current="page">Home</a>
-            </li>
-            @if(isLoggedIn$ | async) {
-            <li class="nav-item">
-                <a routerLink= "/users" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link" aria-current="page">Users</a>
-            </li>
-            <li class="nav-item">
-                <a routerLink="users/create" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">New User</a>
-            </li>
+    <div class="container navbar-container">
+        <div class="d-flex flex-column">
+            <span class="d-inline-flex align-items-baseline tw:gap-0 fs-1 tw:tracking-tight" style="line-height: 1;">
+                <svg class="tw:shrink-0"
+                    style="width: 0.82em; height: 1.08em; position: relative; top: 0.16em; margin-right: -0.08em;"
+                    viewBox="0 0 25 29" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <!-- Gambetta sinistra accorciata in alto (M5 12.5) e fondo al sicuro da tagli -->
+                    <path d="M5 12.5v6.5a6.5 6 0 0 0 13 0V6" />
+                    <path d="m15.6 8.3 2.4-2.5 2.4 2.5" />
+                </svg>
+                <span>MS app</span>
+            </span>
+            <p class="payoff fst-italic mb-0 tw:pt-1.5 small text-white-50">Organize first, grow faster.</p>
+        </div>
+        <!--<a class="navbar-brand" href="#">UMS app</a>-->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav ms-auto mb-2 mb-md-0 gap-5  mr-md-4">
+                <li class="nav-item">
+                    <a [routerLink]="['users']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                        class="nav-link" aria-current="page">Home</a>
+                </li>
+                @if(isLoggedIn$ | async) {
+                <li class="nav-item">
+                    <a routerLink="/users" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                        class="nav-link" aria-current="page">Users</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="users/create" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                        class="nav-link">New User</a>
+                </li>
+                }
+                @if(!(isLoggedIn$ | async)) {
+                <ng-container>
+                    <li class="nav-item"><!-- Login e Sign up saranno disponibili se non sono loggato -->
+                        <a routerLink="/login" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                            class="nav-link">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a routerLink="/signup" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                            class="nav-link">Sign up</a>
+                    </li>
+                </ng-container>
+                }
+                @if(isLoggedIn$ | async) {
+                <li class="nav-item">
+                    <a (click)="logout()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                        class="nav-link">Logout</a>
+                </li>
+                }
+            </ul>
+            @if(user){
+            <span class="welcomebox text-capitalize fst-italic">Good to have you here {{user.name}}! &nbsp;</span>
             }
-            @if(!(isLoggedIn$ | async)) {
-            <ng-container>
-            <li class="nav-item"><!-- Login e Sign up saranno disponibili se non sono loggato -->
-                <a routerLink= "/login" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Login</a>
-            </li>
-            <li class="nav-item">
-                <a routerLink= "/signup" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Sign up</a>
-            </li>
-            </ng-container>
-            }
-            @if(isLoggedIn$ | async) {
-            <li class="nav-item">
-                <a (click)="logout()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Logout</a>
-            </li>
-            }
-        </ul>
-        @if(user){
-            <span class="welcomebox text-capitalize fst-italic">Welcome {{user.name}}! &nbsp;</span>
-        }
-        <!--- {{user.lastName}} ---->
-        <!--<form class="d-flex" role="search">
+            <!--- {{user.lastName}} ---->
+            <!--<form class="d-flex" role="search">
             <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
             <button class="btn btn-outline-success" type="submit">Search</button>
         </form>-->
-    </div>
+        </div>
     </div>
 </nav>
