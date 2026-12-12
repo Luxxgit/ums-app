@@ -41,7 +41,6 @@
               "./node_modules/bootstrap-icons/font/bootstrap-icons.min.css",
               "src/styles.css"
             ],
-            "scripts": ["public/custom.js"],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {

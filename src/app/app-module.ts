@@ -3,7 +3,7 @@ import { BrowserModule, provideClientHydration } from '@angular/platform-browser
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { UsersModule } from './users/users-module';
-import { ThemeTogglerComponent } from './theme-toggler/theme-toggler.component';
+//import { ThemeTogglerComponent } from './theme-toggler/theme-toggler.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -16,7 +16,7 @@ import { authInterceptor } from './services/auth-interceptor';
   declarations: [
     // I componenti tradizionali vanno qui //
     App, // Il componente radice (<app-root>)
-    ThemeTogglerComponent, // Il selettore del tema (es. dark/light)
+    //ThemeTogglerComponent, // Il selettore del tema (es. dark/light)
     NavbarComponent, // La barra di navigazione in alto
     FooterComponent, // Il piè di pagina
     LoginComponent,
