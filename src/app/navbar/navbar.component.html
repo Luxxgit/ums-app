@@ -14,24 +14,42 @@
             </span>
             <p class="payoff fst-italic mb-0 tw:pt-1.5 small text-white-50">Organize first, grow faster.</p>
         </div>
+        <!-- navbar-right mobile -->
+        @if(isLoggedIn$ | async) {
+            <div class="d-inline-block d-xl-none ">
+                 @if(user){
+            <span class="bg-secondary">&nbsp; {{user.name | uppercase}} &nbsp;</span>
+            }
+            <a (click)="logout()" class="nav-link">
+                <i class="bi bi-arrow-bar-right"></i> Sign out
+            </a>
+            </div>
+        }
+        @if(!(isLoggedIn$ | async)) {
+            <div class="d-inline-block d-xl-none ">
+            <a routerLink = "/login"  class="nav-link">
+                <i class="bi bi-person"></i>
+            </a>
+            </div>
+        }
         <!--<a class="navbar-brand" href="#">UMS app</a>-->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+        <!-- menu mobile <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
             aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
-        </button>
+        </button>-->
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav ms-auto mb-2 mb-md-0 gap-5  mr-md-4">
-                <li class="nav-item">
+                <!--<li class="nav-item">
                     <a [routerLink]="['users']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
                         class="nav-link" aria-current="page">Home</a>
-                </li>
+                </li>-->
                 @if(isLoggedIn$ | async) {
                 <li class="nav-item">
                     <a routerLink="/users" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
                         class="nav-link" aria-current="page">Users</a>
                 </li>
                 <li class="nav-item">
-                    <a routerLink="users/create" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                    <a routerLink="/users/create" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
                         class="nav-link">New User</a>
                 </li>
                 }
@@ -50,7 +68,7 @@
                 @if(isLoggedIn$ | async) {
                 <li class="nav-item">
                     <a (click)="logout()" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
-                        class="nav-link">Logout</a>
+                        class="nav-link">Sign out</a>
                 </li>
                 }
             </ul>

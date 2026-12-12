@@ -20,6 +20,7 @@ table, .tabular-nums {
 a {
   text-decoration: none !important;
 }
+a:hover {cursor:pointer;}
 /**************generic************/
 html, body {
   height: 100%;
