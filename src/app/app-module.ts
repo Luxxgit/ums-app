@@ -11,7 +11,7 @@ import { LoginComponent } from './login/login.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SignupComponent } from './signup/signup.component';
 import { authInterceptor } from './services/auth-interceptor';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
+//import { MatSnackBarModule } from '@angular/material/snack-bar';
 @NgModule({
   declarations: [
     // I componenti tradizionali vanno qui //
@@ -25,7 +25,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
   // e che comunque appartengono a questo specifico modulo.
   imports: [
     //HttpClientModule // USATO NEL CORSO MA DEPRECATO NELLE ULTIME VERSIONI DI ANGULAR!!
-    MatSnackBarModule,
+    //MatSnackBarModule,
     BrowserModule, // Modulo fondamentale di Angular per il browser (fornisce direttive base come *ngIf, *ngFor)
     AppRoutingModule, // Il modulo con la configurazione delle rotte principali
     UsersModule,

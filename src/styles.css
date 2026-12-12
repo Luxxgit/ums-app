@@ -3,16 +3,34 @@
 /*@import "tailwindcss";*/
 @import 'tailwindcss/theme.css' layer(theme) prefix(tw);
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(tw);
+@import '@fontsource-variable/ibm-plex-sans';
+/**************root***************/
+:root {
+  --bs-font-sans-serif: 'IBM Plex Sans Variable', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+}
+/* Allinea i numeri nelle tabelle del gestionale */
+table, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+a {
+  text-decoration: none !important;
+}
+/**************generic************/
 html, body {
   height: 100%;
 }
-/*main > .container-fluid,
-main > .container {
-  padding: 150px 15px 0;
-}*/
 .container.container-sign {
   max-width: 35rem;
   margin: 0 auto;
+}
+.container.navbar-container {
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  padding-bottom: 1rem;
 }
 .bd-placeholder-img {
   font-size: 1.125rem;
@@ -26,87 +44,27 @@ app-root {
   flex-direction: column;
   flex-grow:1;
 }
-/*app-footer {
-  position: fixed;
-  width: 100%;
-  bottom: 0;
-}*/
-a {
-  text-decoration: none !important;
-}
-.container.navbar-container {
-  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
-  padding-bottom: 1rem;
-}
-form label {padding-top:25px!important;}
-/*sweetalert*/
+/*************sweetalert************/
 .swal2-container button {background-color: #0d6efd!important}
 div:where(.swal2-container) h2:where(.swal2-title) {text-transform: uppercase!important;}
 div:where(.swal2-container) div:where(.swal2-html-container) {font-size:1.3em!important; padding-top:6px!important;}
-
-
+/*************user form*************/
+/*.user-form {max-width: 35%; margin:0 auto;}*/
+form label.form-label {padding-top:1rem;font-weight:700;}
 @media (min-width: 768px) {
   .bd-placeholder-img-lg {
     font-size: 3.5rem;
   }
 }
-
-.b-example-divider {
-  width: 100%;
-  height: 3rem;
-  background-color: #0000001a;
-  border: solid rgba(0, 0, 0, 0.15);
-  border-width: 1px 0;
-  box-shadow:
-    inset 0 0.5em 1.5em #0000001a,
-    inset 0 0.125em 0.5em #00000026;
-}
-
 .b-example-vr {
   flex-shrink: 0;
   width: 1.5rem;
   height: 100vh;
 }
-
 .bi {
   vertical-align: -0.125em;
   fill: currentColor;
 }
-
-.nav-scroller {
-  position: relative;
-  z-index: 2;
-  height: 2.75rem;
-  overflow-y: hidden;
-}
-
-.nav-scroller .nav {
-  display: flex;
-  flex-wrap: nowrap;
-  padding-bottom: 1rem;
-  margin-top: -1px;
-  overflow-x: auto;
-  text-align: center;
-  white-space: nowrap;
-  -webkit-overflow-scrolling: touch;
-}
-
-.btn-bd-primary {
-  --bd-violet-bg: #712cf9;
-  --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-  --bs-btn-font-weight: 600;
-  --bs-btn-color: var(--bs-white);
-  --bs-btn-bg: var(--bd-violet-bg);
-  --bs-btn-border-color: var(--bd-violet-bg);
-  --bs-btn-hover-color: var(--bs-white);
-  --bs-btn-hover-bg: #6528e0;
-  --bs-btn-hover-border-color: #6528e0;
-  --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-  --bs-btn-active-color: var(--bs-btn-hover-color);
-  --bs-btn-active-bg: #5a23c8;
-  --bs-btn-active-border-color: #5a23c8;
-}
-
 .bd-mode-toggle {
   z-index: 1500;
 }
@@ -115,7 +73,6 @@ div:where(.swal2-container) div:where(.swal2-html-container) {font-size:1.3em!im
   width: 1em;
   height: 1em;
 }
-
 .bd-mode-toggle .dropdown-menu .active .bi {
   display: block !important;
 }

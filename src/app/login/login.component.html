@@ -23,7 +23,7 @@
          @if(loginForm.controls.password.invalid && (loginForm.controls.password.dirty || loginForm.controls.password.touched )){
             <div class="alert alert-danger mt-2">
                 @if (loginForm.controls.password.errors?.['required']) {
-                //or (loginForm.controls.password.hasError('required'))
+                <!--or (loginForm.controls.password.hasError('required'))-->
                     <div>Password is required.</div>
                 }
             </div>

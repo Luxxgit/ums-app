@@ -2,88 +2,98 @@
 <p>{{user | json}}</p>-->
 <!--@if (user) OPPURE { metto Partial<user> in componente-->
 <!-- TEMPLATE DRIVEN FORM DI ANGULAR -->
-<form  #userForm= "ngForm" (ngSubmit)="onSubmitForm(userForm)">
-    @if (user$ | async; as user) {
-    <div class="mb-3">
-        <input type="hidden" name="id" [(ngModel)] = "user.id">
-        <label for="name" class="form-label">Name</label>
-        <!-- hidden che passa l'id del form -->
-        <input type="text" #nameForm = "ngModel" [(ngModel)]="user.name"  id="name" name="name" class="form-control" placeholder="User name" required minlength="2" >
-        @if(nameForm.invalid && (nameForm.dirty || nameForm.touched)){
-        <div class="alert alert-danger">
-            <!--{{nameForm.errors | json}}-->
-            @if(nameForm.errors?.['required']){
-            <div>Name is required.</div>
-            }
-            @if(nameForm.errors?.['minlength']){
-            <div>Name length must be at least 2 chars.</div>
+<div class="container container-sign">
+    <h2>Insert or update User</h2>
+    <form #userForm="ngForm" (ngSubmit)="onSubmitForm(userForm)" class="user-form">
+        @if (user$ | async; as user) {
+        <div class="mb-1">
+            <input type="hidden" name="id" [(ngModel)]="user.id">
+            <label for="name" class="form-label">Name</label>
+            <!-- hidden che passa l'id del form -->
+            <input type="text" #nameForm="ngModel" [(ngModel)]="user.name" id="name" name="name" class="form-control"
+                placeholder="User name" required minlength="2">
+            @if(nameForm.invalid && (nameForm.dirty || nameForm.touched)){
+            <div class="alert alert-danger">
+                <!--{{nameForm.errors | json}}-->
+                @if(nameForm.errors?.['required']){
+                <div>Name is required.</div>
+                }
+                @if(nameForm.errors?.['minlength']){
+                <div>Name length must be at least 2 chars.</div>
+                }
+            </div>
             }
         </div>
-        }
-    </div>
-    <div class="mb-3">
-        <label for="lastName" class="form-label">Last Name</label>
-        <input type="text" #lastNameForm = "ngModel" [(ngModel)]="user.lastName"  id="lastName" name="lastName" class="form-control" placeholder="User surname" required minlength="2">
-        @if(lastNameForm.invalid && (lastNameForm.dirty || lastNameForm.touched)) {
-        <div class="alert alert-danger">
-            @if(lastNameForm.errors?.['required']){
+        <div class="mb-1">
+            <label for="lastName" class="form-label">Last Name</label>
+            <input type="text" #lastNameForm="ngModel" [(ngModel)]="user.lastName" id="lastName" name="lastName"
+                class="form-control" placeholder="User surname" required minlength="2">
+            @if(lastNameForm.invalid && (lastNameForm.dirty || lastNameForm.touched)) {
+            <div class="alert alert-danger">
+                @if(lastNameForm.errors?.['required']){
                 <div>Last name is required.</div>
-            }
-            @if(lastNameForm.errors?.['minlength']){
+                }
+                @if(lastNameForm.errors?.['minlength']){
                 <div>Last name length must be at least 2 chars.</div>
+                }
+            </div>
             }
         </div>
-        }
-    </div>
-    <div class="mb-3">
-        <label for="email" class="form-label">Email</label>
-        <!-- in email non mettto minlenght ovviam ma direttiva email per verifica email di Angular -->
-        <input type="email" #emailForm = "ngModel" [(ngModel)]="user.email" id="email" name="email" class="form-control" placeholder="johndoe@gmail.com"  email required>
-        @if(emailForm.invalid && (emailForm.dirty || emailForm.touched)){
-        <div class="alert alert-danger">
-            <!--{{emailForm.errors | json}}-->
-             @if(emailForm.errors?.['required']){
-            <div>Email is required.</div>
-            }
-            @if(emailForm.errors?.['email']){
-            <div>Please enter a valid email address.</div>
-            }
-        </div>
-        }
-    </div>
-    <div class="mb-3">
-        <label for="fiscalCode" class="form-label">Fiscal Code</label>
-        <!-- per il codice fiscale usiamo un Parametro di HTML5 che si chiama PATTERN + regolar expression per codice fiscale italiano -->
-        <input type="text" #fiscalCodeForm="ngModel" [(ngModel)]="user.fiscalCode" id="fiscalCode" name="fiscalCode" class="form-control" placeholder="Fiscal code" required 
-        pattern="^([A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST]{1}[0-9LMNPQRSTUV]{2}[A-Z]{1}[0-9LMNPQRSTUV]{3}[A-Z]{1})$|([0-9]{11})$" (ngModelChange)="user.fiscalCode = ($event || '').toUpperCase()">
-         @if(fiscalCodeForm.invalid && (fiscalCodeForm.dirty || fiscalCodeForm.touched)){
-        <div class="alert alert-danger">
-            <!--{{fiscalCodeForm.errors | json}}-->
-            @if(fiscalCodeForm.errors?.['required']){
-            <div>Fiscal code is required.</div>
-            }
-            @if(fiscalCodeForm.errors?.['pattern']){
-            <div>Fiscal code not valid.</div>
+        <div class="mb-1">
+            <label for="email" class="form-label">Email</label>
+            <!-- in email non mettto minlenght ovviam ma direttiva email per verifica email di Angular -->
+            <input type="email" #emailForm="ngModel" [(ngModel)]="user.email" id="email" name="email"
+                class="form-control" placeholder="johndoe@gmail.com" email required>
+            @if(emailForm.invalid && (emailForm.dirty || emailForm.touched)){
+            <div class="alert alert-danger">
+                <!--{{emailForm.errors | json}}-->
+                @if(emailForm.errors?.['required']){
+                <div>Email is required.</div>
+                }
+                @if(emailForm.errors?.['email']){
+                <div>Please enter a valid email address.</div>
+                }
+            </div>
             }
         </div>
+        <div class="mb-1">
+            <label for="fiscalCode" class="form-label">Fiscal Code</label>
+            <!-- per il codice fiscale usiamo un Parametro di HTML5 che si chiama PATTERN + regolar expression per codice fiscale italiano -->
+            <input type="text" #fiscalCodeForm="ngModel" [(ngModel)]="user.fiscalCode" id="fiscalCode" name="fiscalCode"
+                class="form-control" placeholder="Fiscal code" required
+                pattern="^([A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST]{1}[0-9LMNPQRSTUV]{2}[A-Z]{1}[0-9LMNPQRSTUV]{3}[A-Z]{1})$|([0-9]{11})$"
+                (ngModelChange)="user.fiscalCode = ($event || '').toUpperCase()">
+            @if(fiscalCodeForm.invalid && (fiscalCodeForm.dirty || fiscalCodeForm.touched)){
+            <div class="alert alert-danger">
+                <!--{{fiscalCodeForm.errors | json}}-->
+                @if(fiscalCodeForm.errors?.['required']){
+                <div>Fiscal code is required.</div>
+                }
+                @if(fiscalCodeForm.errors?.['pattern']){
+                <div>Fiscal code not valid.</div>
+                }
+            </div>
+            }
+        </div>
+        <div class="mb-1">
+            <label for="phone" class="form-label">Phone</label>
+            <input type="phone" [(ngModel)]="user.phone" id="phone" name="phone" class="form-control"
+                placeholder="Phone">
+        </div>
+        <div class="mb-1">
+            <label for="province" class="form-label">Province</label>
+            <input type="text" [(ngModel)]="user.province" id="province" name="province" class="form-control"
+                placeholder="Province">
+        </div>
         }
-    </div>
-    <div class="mb-3">
-        <label for="phone" class="form-label">Phone</label>
-        <input type="phone" [(ngModel)]="user.phone" id="phone" name="phone" class="form-control" placeholder="Phone">
-    </div>
-    <div class="mb-3">
-        <label for="province" class="form-label">Province</label>
-        <input type="text" [(ngModel)]="user.province" id="province" name="province" class="form-control" placeholder="Province">
-    </div>
-}
-@else {
-    <div class="alert alert-danger">User not found</div>
-}
-    <div class="mb-3 text-center">
-        <a [routerLink]="['/users']" class="btn btn-info">Back to users list</a> <!--aggiunto bottone per tornare dal form alla lista utenti!! -->
-        <button type="submit" [disabled]="!userForm.valid" class="btn btn-primary ms-2">Submit</button>
-        <button type="reset" class="btn btn-secondary ms-2">Reset</button>
-    </div>
-</form>
-
+        @else {
+        <div class="alert alert-danger">User not found</div>
+        }
+        <div class="mb-3  mt-5 text-center">
+            <a [routerLink]="['/users']" class="btn btn-info">Back to users list</a>
+            <!--aggiunto bottone per tornare dal form alla lista utenti!! -->
+            <button type="submit" [disabled]="!userForm.valid" class="btn btn-primary ms-2">Submit</button>
+            <button type="reset" class="btn btn-secondary ms-2">Reset</button>
+        </div>
+    </form>
+</div>

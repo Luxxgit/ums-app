@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
+//import { MatSnackBar } from '@angular/material/snack-bar';
 import Swal from 'sweetalert2';
 @Component({
   selector: 'app-signup',
@@ -10,8 +10,6 @@ import Swal from 'sweetalert2';
   styleUrl: './signup.component.css',
   templateUrl: './signup.component.html',
 })
-// PER IL signUp usiamo il FORM BUILDER. SEMPRE UN REACTIVE FORM, ma invece che creare un FormGroup come in login, INIETTIAMO IL FORM BUILDER!!!
-// indichiamo con esso gli elementi che andiamo ad aggiungere al form e vincolare  nell'html col componente, ma anche passare dei validatori.
 export class SignupComponent implements OnInit {
 
   public signupForm;
