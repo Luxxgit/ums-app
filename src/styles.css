@@ -9,19 +9,11 @@
   --bs-font-sans-serif: 'IBM Plex Sans Variable', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif;
   --bs-body-font-family: var(--bs-font-sans-serif);
 }
-
+/**************generic************/
 body {
   font-family: var(--bs-body-font-family);
 }
-/* Allinea i numeri nelle tabelle del gestionale */
-table, .tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-a {
-  text-decoration: none !important;
-}
-a:hover {cursor:pointer;}
-/**************generic************/
+header {min-height:120px;}
 html, body {
   height: 100%;
 }
@@ -33,18 +25,26 @@ html, body {
   border-bottom: var(--bs-border-width) solid var(--bs-border-color);
   padding-bottom: 1rem;
 }
-.bd-placeholder-img {
-  font-size: 1.125rem;
-  text-anchor: middle;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
-}
 app-root {
   display: flex;
   flex-direction: column;
   flex-grow:1;
 }
+app-footer {
+  display: flex;
+  width: 100%;
+  min-height: 160px;
+}
+/* Allinea i numeri nelle tabelle del gestionale */
+table, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+/************tipography************/
+a {
+  text-decoration: none !important;
+}
+a:hover {cursor:pointer;}
+
 /*************sweetalert************/
 .swal2-container button {background-color: #0d6efd!important}
 div:where(.swal2-container) h2:where(.swal2-title) {text-transform: uppercase!important;}
@@ -52,6 +52,15 @@ div:where(.swal2-container) div:where(.swal2-html-container) {font-size:1.3em!im
 /*************user form*************/
 /*.user-form {max-width: 35%; margin:0 auto;}*/
 form label.form-label {padding-top:1rem;font-weight:700;}
+label {padding-top: 30px; padding-bottom: 10px;}
+.bd-placeholder-img {
+  font-size: 1.125rem;
+  text-anchor: middle;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+/************padding/margin*********/
 .pt-20 {
     padding-top: 20px;
 }
@@ -64,12 +73,7 @@ form label.form-label {padding-top:1rem;font-weight:700;}
 .mb-20 {
     margin-bottom: 20px;
 }
-label {padding-top: 30px; padding-bottom: 10px;}
-@media (min-width: 768px) {
-  .bd-placeholder-img-lg {
-    font-size: 3.5rem;
-  }
-}
+/************icons*****************/
 .b-example-vr {
   flex-shrink: 0;
   width: 1.5rem;
@@ -89,4 +93,11 @@ label {padding-top: 30px; padding-bottom: 10px;}
 }
 .bd-mode-toggle .dropdown-menu .active .bi {
   display: block !important;
+}
+
+@media (min-width: 1202px) {
+  .bd-placeholder-img-lg {
+    font-size: 3.5rem;
+  }
+  header {min-height:160px;}
 }
