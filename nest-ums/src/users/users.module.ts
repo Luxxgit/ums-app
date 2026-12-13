@@ -9,7 +9,7 @@ import { JwtService } from '@nestjs/jwt';
 @Module({
   imports: [TypeOrmModule.forFeature([User])],
   controllers: [UsersController],
-  providers: [UsersService, AuthService, JwtService], // qui UsersService nei providers, NON anche in providers di auth.module.ts!!!
-  exports: [UsersService] // DEVO ESPORTARE UserService qui per poterlo usare in auth !!!
+  providers: [UsersService, AuthService, JwtService], // qui UsersService nei providers, NON anche in providers di auth.module.ts!
+  exports: [UsersService] // DEVO ESPORTARE UserService qui per poterlo usare in auth!
 })
 export class UsersModule {}

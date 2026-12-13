@@ -43,7 +43,6 @@ export class UserService {
   users: User[] = []; 
 
   getUsers(): Observable<User[]> {
-    //return this.http.get<User[]>(this.apiUrl, {headers: this.getAuthHeaders()});
     //UNA VOLTA MESSO L'INTERCEPTOR, POSSO RIPULIRE LE CHIAMATE DALLA PARTE {headers:......}
     return this.http.get<User[]>(this.apiUrl);
   }

@@ -51,13 +51,3 @@ export class LoginComponent /*implements OnInit*/ {
 
   }
 }
-
-/* pre gestione errori con Interceptor - SweetAlert 
- const {email, password} = this.loginForm.value;
-    this.auth.signIn(email, password).subscribe(res  => {
-    this.router.navigateByUrl(''); });
-  }*/
-/*** ///////////////////////// NOTA BENE //////////////////////////////////
-In new FormControl('', [Validators.required, Validators.email]) il '' è il primo argomento passato a new FormControl(...) 
-In formBuilder.group({ email: ['', ...] }) è il primo elemento dell'array), ed è il valore iniziale del campo quando viene creato il form.
-*/

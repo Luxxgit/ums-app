@@ -28,7 +28,6 @@
     </thead>
     <tbody>
       <!-- NOTA: CON PIPE ASYNC: fa subscribe automatica e passa il valore a users, e in automatico farà unsubscribe -->
-
       @for (singleUser of users; track singleUser.id) {
       <tr>
         <td>{{singleUser.id}}</td>
@@ -95,7 +94,6 @@
               </button>
             </div>
           </div>
-
           <!-- Campi principali con etichetta chiara: fiscal code, phone, email -->
           <div class="small">
             <div class="d-flex justify-content-between gap-3 py-1 border-bottom border-secondary-subtle">

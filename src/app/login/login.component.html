@@ -1,4 +1,3 @@
-<!--<p>login works!</p>--><!-- ES. PRESO DA BOOSTRAP -->
 <div class="container container-sign">
     <h2>Sign in to UMS</h2>
     <form class="pt-0 pb-20" [formGroup]="loginForm" (ngSubmit)="login()">
@@ -30,7 +29,6 @@
             @if(loginForm.controls.password.invalid && loginForm.controls.password.touched ){
             <div class="alert alert-danger mt-2 mb-0">
                 @if (loginForm.controls.password.errors?.['required']) {
-                <!--or (loginForm.controls.password.hasError('required'))-->
                 <div>Password is required.</div>
                 }
             </div>

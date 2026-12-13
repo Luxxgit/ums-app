@@ -9,13 +9,12 @@ import { Observable, of, switchMap } from 'rxjs';
   styleUrl: './user-form.component.css',
   templateUrl: './user-form.component.html',
 })
-export class UserFormComponent implements OnInit { //ricordati di importare sia Input che Interface User!!!
-  //user: User | null = null; devo avere un observable dopo che cambiato getUser() come chiamata ad API in service!!
+export class UserFormComponent implements OnInit { 
   user$: Observable<User | null> = of(null);
   constructor (private userService: UserService, private route:ActivatedRoute, private router:Router) {}
 
   ngOnInit(): void { // questo serve per POPOLARE la PRIMA VOLTA IL MIO FORM SU CUI CLICCO DALLA LISTA UTENTI
-    // FACCIO UGUALE A COME HO FATTO IN USER-DETAIL PER SWITCHMUP E RITORNO DELL'OBSERVABLE $USER !!!!!! AGGIORNA ANCHE USER-FORM.HTML !!!!
+    // FACCIO UGUALE A COME HO FATTO IN USER-DETAIL PER SWITCHMUP E RITORNO DELL'OBSERVABLE $USER !! AGGIORNA ANCHE USER-FORM.HTML !!
     this.user$ = this.route.paramMap.pipe(
       switchMap(param => {
         const theId = param.get('id');
@@ -28,15 +27,7 @@ export class UserFormComponent implements OnInit { //ricordati di importare sia 
 
       
     );
-    /*this.route.paramMap.subscribe( params => {
-      const segment = params.get('id');
-      if(!segment) { 
-        this.initUser();
-        return;
-      }
-      const id = Number(segment); // se c'è l'id nella rotta, lo trasforma in un numero e ne prende i dati (vedi funzione in service!!)
-      this.user = this.userService.getUser(id);  
-    })*/
+    
   }
   onSubmitForm(f: NgForm) {// per risolvere errore this.users? in questa sezione (dopo aggiornamento a user$) --> metto campo hidden nel form!
     const id = f.value.id ?? 0;
@@ -49,10 +40,9 @@ export class UserFormComponent implements OnInit { //ricordati di importare sia 
     } else {
       // Se è una modifica, l'id c'è già ed è pronto per il PUT
       this.userService.userUpdated.next(userUpdated); //sarà app ad ascoltare quel valore, -------app.ts che ha già il metodo pronto
-      // !!!!!!!!! ATTENTA !!!!!!!!!
+      // !!NOTA
       // in realtà è per ereditare vecchi passaggi di svilupp ed per esercitarmi E FARE ESEMPIO USO DI SUBJECT, SUBSCRIPTION E UNSUBSCRIBE che passiamo per app.ts, 
-      // ma se no 
-      // basta fare this.userSErvice.updateUser(userUpdated) !!!!!!!!!!!!!!! E COSI NON è PIU UN GINEPRAIO DI PASSAGGI CON APP.TS E SERVICE!!!!!!
+      // ma se no basta fare this.userSErvice.updateUser(userUpdated)
     }
     this.router.navigateByUrl('/users');  
   }

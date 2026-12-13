@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { ConfigService } from '@nestjs/config'; // 1. Importa il ConfigService
+import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser'; // Devo importare cookie parser per parsificare i cookie, vedi auth.controller.ts
 // per CORS invece di usare configService uso process.env, perchè process.env è nativo, velocissimo, non ha bisogno di dipendenze
 // ed è l'unico utilizzabile prima che NestJS sia completamente avviato.
@@ -28,7 +28,7 @@ async function bootstrap() {
     },
 
   });
-  // 2. Recupera il servizio di configurazione dal container di NestJS
+  // 2. Recupero il servizio di configurazione dal container di NestJS
   const configService = app.get(ConfigService);
   // 3. Leggi la variabile PORT dal file .env (se non la trova, usa 3000 come riserva)
   const port = configService.get<number>('PORT') ?? 3000;

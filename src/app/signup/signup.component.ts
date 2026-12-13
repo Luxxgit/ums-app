@@ -26,8 +26,6 @@ export class SignupComponent implements OnInit {
       //Validators.pattern(/^[A-Za-zÀ-ÿ\s]+$/),
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]]
-      //il primo valore è quello di default, poi possiamo passare dei Validatori, da importare (Validators.email, Validators.max).
-      // Quando + di uno mettere in array!!! //username, email, password si riferiscono al nome della direttiva nel form **formControlName**!!
     }, {
       updateOn: 'change'
     })
@@ -61,30 +59,5 @@ export class SignupComponent implements OnInit {
     });
   }
 }
-
 //updateOn: ' '
 // Decide quando Angular deve controllare le validazione
-//Se qui è submit, Angular ignora completamente le validazioni mentre l'utente sta scrivendo: gli errori scattando quando premo btn Submit
-//updateOne: 'change' // Comportamento di default se non specifico: se metto es. password troppo corta, l'app te lo segnala subito.
-
-//error:(error => alert(error.message)) TOLGO COSI E ********** USO MATSNACKBAR!! ***************
-//Possiamo passare il msg di errore, label per chiudere, e delle configurazionei es.durata
-/*error:(error => this.snackBar.open(error.message, 'Close', {
-  duration:5000,
-  verticalPosition: 'top',      // Può essere 'top' (in alto) o 'bottom' (in basso)
-  horizontalPosition: 'center',  // Può essere 'start', 'center', 'end', 'left', 'right'
-  panelClass: ['error-snackbar'] // Ecco la classe personalizzata! ///POSSO METTERE CLASSE QUI POI DA RICHIAMARE LO STILE NEL CSS GLOBALE!!
-  })
-)
-//ok se faccio registrazione con email già nel db, mi dice alert "User email already taken."
-//è l'errore che trovo nell'authService di nest-ums dove ho messo metodo RegisterServe e dentro **throw new ConflictException('User email already taken.')**
-})   
-}
-}
-}
-
-//in login con "classico FormGroup" era cosi: 
-/*this.loginForm = new FormGroup ({
-email: new FormControl(), //in automatico qui col form builder sono di tipo FromControl non c'è bisogno di specificarlo
-password: new FormControl()
-})*/

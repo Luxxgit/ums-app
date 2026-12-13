@@ -9,19 +9,6 @@ import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
-    // Di seguito tolgo dati diretti qui e li prendo da FILE .ENV CON VARIABILI D'AMBIENTE.
-    /*TypeOrmModule.forRoot ({
-      type: 'mysql',
-      host: 'localhost',
-      port: 3306,
-      username: 'root',
-      password: 'my28sql',
-      database: 'ums',
-      entities: [User]
-    }),*/////// NOTA: se vuoi usare le variabili d'ambiente tramite il ConfigService, 
-    /////////// NON puoi usare register o forRoot normali, ma DEVI usare per forza le versioni Async. Perchè i file di configurazione (.env) e il ConfigService 
-    /////////// non sono immediatamente disponibili: quindi dico di aspettare che il ConfigService sia pronto e abbia letto il file .env 
-    /////////// e poi prendo le gredenziali e cofigura il modulo TypeORM  o JWT
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -34,18 +21,15 @@ import { AuthModule } from './auth/auth.module';
         password: configService.get<string>('DATABASE_PASSWORD'),
         database: configService.get<string>('DATABASE_NAME'),
         entities: [User],
-        synchronize: true,
+        synchronize: true, // per progetto demo/portfolio
         ssl: { rejectUnauthorized: false }
       }),
     }),
     UsersModule,
     AuthModule,
     ConfigModule.forRoot({
-      isGlobal: true, // Prima di tutto dire se è globale il modulo - Fondamentale per renderlo disponibile ovunque
-      // Poi possiamo definire un file d'ambiente -- vince la variabile d'ambiente rispetto a quella del file.
-      // ES. metto in .env le variabili JWT_SECRET e JWT_EXPIRES_IN e quindi NON SERVE PIU' METTERLE NELL'AUTH.MODULE esplicite con register({}), ma in maniera diversa.
+      isGlobal: true, 
       envFilePath: '.env',
-
     }),
   ],
   controllers: [AppController],

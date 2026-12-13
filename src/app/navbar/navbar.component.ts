@@ -25,7 +25,7 @@ export class NavbarComponent {
 
     })
   }
-
+  
   login(): void {
     this.router.navigate(['/login']);
   }

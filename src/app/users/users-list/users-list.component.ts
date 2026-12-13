@@ -26,16 +26,4 @@ export class UsersListComponent {
   deleteUser(user: User): void {
     this.userService.userDeleted.next(user);
   }
-  /* OLD METHOD, NOT OK,  FIXED users$: Observable<User[]> = of([]);
-  loadUsers: Subscription;
-  constructor(private userService:UserService) {
-    //this.users$ = this.userService.getUsers(); non mi serve più qui diretta, faccio fare al behaviorsubject!!!!!!
-    this.loadUsers= this.userService.usersSubject.subscribe(res => {
-      if(res) {
-        this.users$ = this.userService.getUsers();
-      }
-    })
-    
-  }*/
-
 }

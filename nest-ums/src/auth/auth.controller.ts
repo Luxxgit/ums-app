@@ -22,7 +22,6 @@ export class AuthController {
         console.log(result);
         return result;
     }
-
     // Risponderà a POST /auth/register
     @Post('register')
     async register(@Body() registerDto: RegisterDto, @Res() res: express.Response) {

@@ -15,29 +15,23 @@ import { authInterceptor } from './services/auth-interceptor';
 @NgModule({
   declarations: [
     // I componenti tradizionali vanno qui //
-    App, // Il componente radice (<app-root>)
-    //ThemeTogglerComponent, // Il selettore del tema (es. dark/light)
-    NavbarComponent, // La barra di navigazione in alto
-    FooterComponent, // Il piè di pagina
+    App,
+    NavbarComponent,
+    FooterComponent,
     LoginComponent,
     SignupComponent,
   ], //// <-- Contiene i componenti "globali" o di layout della tua applicazione, ovvero quelli che non appartengono a un sotto-modulo specifico (come UsersModule).
   // e che comunque appartengono a questo specifico modulo.
   imports: [
-    //HttpClientModule // USATO NEL CORSO MA DEPRECATO NELLE ULTIME VERSIONI DI ANGULAR!!
     //MatSnackBarModule,
-    BrowserModule, // Modulo fondamentale di Angular per il browser (fornisce direttive base come *ngIf, *ngFor)
-    AppRoutingModule, // Il modulo con la configurazione delle rotte principali
+    BrowserModule, 
+    AppRoutingModule, 
     UsersModule,
     FormsModule,
     ReactiveFormsModule,
 
   ], //// <-- Contiene gli altri moduli (NgModule) necessari per far funzionare l'applicazione a livello globale.
-  /* Metti a disposizione dell'intera applicazione i componenti esportati da UsersModule (quelli registrati nei suoi exports, 
-  come UsersListComponent o UserFormComponent).
-  Colleghi le rotte definite in UsersRoutingModule al sistema di navigazione principale.*/
   providers: [
-    //provideHttpClient(), // NOTA: IMPORTATO ANCHE SOPRA,RICORDA!! import { provideHttpClient } from '@angular/common/http'!!
     provideHttpClient(
       withInterceptors([authInterceptor])
     ),

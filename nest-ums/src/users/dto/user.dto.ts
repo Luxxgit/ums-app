@@ -9,5 +9,5 @@ export class UserDto {
     created_at: string;
     updated_at: string;
     deleted_at: string;
-    // MA NON METTIAMO LA PASSWORD, PER ESEMPIO!!
+    //no psw, obviously
 }
