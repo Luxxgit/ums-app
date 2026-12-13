@@ -81,9 +81,15 @@
                 placeholder="Phone">
         </div>
         <div class="mb-1">
-            <label for="province" class="form-label">Province</label>
-            <input type="text" [(ngModel)]="user.province" id="province" name="province" class="form-control"
-                placeholder="Province">
+            <label for="province" class="form-label">Province code</label>
+            <input type="text" #provinceForm="ngModel" [(ngModel)]="user.province" id="province" name="province"
+                class="form-control" placeholder="E.g. BO" maxlength="2" pattern="[A-Za-z]{2}"
+                (ngModelChange)="user.province = ($event || '').toUpperCase()">
+            @if(provinceForm.invalid && (provinceForm.dirty || provinceForm.touched)){
+            <div class="alert alert-danger">
+                Province code must be of 2 letters.
+            </div>
+            }
         </div>
         }
         @else {

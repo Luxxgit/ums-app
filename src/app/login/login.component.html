@@ -1,37 +1,44 @@
 <!--<p>login works!</p>--><!-- ES. PRESO DA BOOSTRAP -->
 <div class="container container-sign">
     <h2>Sign in to UMS</h2>
-    <form class="pt-0 pb-20" [formGroup]="loginForm" (ngSubmit) = "login()">
-    <div class="form-group">
-        <label for="email">Email address</label>
-        <input type="email" formControlName="email" class="form-control" id="email" name="email" aria-describedby="emailHelp">
-        @if(loginForm.controls.email.invalid && (loginForm.controls.email.dirty || loginForm.controls.email.touched )){
-            <div class="alert alert-danger mt-2">
+    <form class="pt-0 pb-20" [formGroup]="loginForm" (ngSubmit)="login()">
+        <div class="form-group">
+            <label for="email">Email address</label>
+            <!-- @if(loginForm.controls.email.invalid && (loginForm.controls.email.dirty || loginForm.controls.email.touched )){ -->
+            <input type="email" formControlName="email" id="email" name="email" aria-describedby="emailHelp" class="form-control">
+            @if(loginForm.controls.email.invalid && loginForm.controls.email.touched){
+            <div class="alert alert-danger mt-2 mb-0">
                 @if (loginForm.controls.email.errors?.['required']) {
                 <!-- or (loginForm.controls.email.hasError('required'))-->
-                    <div>Email is required.</div>
+                <div>Email is required.</div>
                 }
                 @if (loginForm.controls.email.errors?.['email']) {
-                    <div>Please enter a valid email address.</div>
+                <div>Please enter a valid email address.</div>
                 }
             </div>
-        }
-    </div>
-    <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" formControlName="password" class="form-control" name="password" id="password">
-         @if(loginForm.controls.password.invalid && (loginForm.controls.password.dirty || loginForm.controls.password.touched )){
-            <div class="alert alert-danger mt-2">
+            }
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-group">
+                <input [type]="showPassword ? 'text' : 'password'" formControlName="password" name="password"
+                    id="password" class="form-control">
+                <button type="button" class="btn btn-outline-secondary" (click)="showPassword = !showPassword"
+                    [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+                    <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash': 'bi-eye'"></i></button>
+            </div>
+            @if(loginForm.controls.password.invalid && loginForm.controls.password.touched ){
+            <div class="alert alert-danger mt-2 mb-0">
                 @if (loginForm.controls.password.errors?.['required']) {
                 <!--or (loginForm.controls.password.hasError('required'))-->
-                    <div>Password is required.</div>
+                <div>Password is required.</div>
                 }
             </div>
-        }
-    </div>
-    <button type="submit" class="tw:mt-6! btn btn-primary">Submit</button>
-    <div class="pt-20">
-        <p>New to UMS? <a routerLink="/signup" class="tw:text-blue-300">Create your account</a></p>
-    </div>
+            }
+        </div>
+        <button type="submit" class="tw:mt-6! btn btn-primary">Submit</button>
+        <div class="pt-20">
+            <p>New to UMS? <a routerLink="/signup" class="tw:text-blue-300">Create your account</a></p>
+        </div>
     </form>
 </div>

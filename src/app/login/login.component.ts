@@ -12,6 +12,8 @@ import Swal from 'sweetalert2';
 })
 export class LoginComponent /*implements OnInit*/ {
 
+  showPassword = false;
+
   constructor(private auth: AuthService, private router: Router) { };
   //loginForm: FormGroup = new FormGroup({ tolgo la tipizzazione generica così TypeScript attiva i Typed Forms (il controllo rigoroso dei tipi)
   loginForm = new FormGroup({

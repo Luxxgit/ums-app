@@ -11,7 +11,7 @@ import Swal from 'sweetalert2';
   templateUrl: './signup.component.html',
 })
 export class SignupComponent implements OnInit {
-
+  showPassword = false;
   public signupForm;
 
   constructor(

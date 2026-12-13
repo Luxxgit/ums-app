@@ -52,6 +52,19 @@ div:where(.swal2-container) div:where(.swal2-html-container) {font-size:1.3em!im
 /*************user form*************/
 /*.user-form {max-width: 35%; margin:0 auto;}*/
 form label.form-label {padding-top:1rem;font-weight:700;}
+.pt-20 {
+    padding-top: 20px;
+}
+.pb-20 {
+    padding-bottom: 20px;
+}
+.mt-20 {
+    margin-top: 20px;
+}
+.mb-20 {
+    margin-bottom: 20px;
+}
+label {padding-top: 30px; padding-bottom: 10px;}
 @media (min-width: 768px) {
   .bd-placeholder-img-lg {
     font-size: 3.5rem;
