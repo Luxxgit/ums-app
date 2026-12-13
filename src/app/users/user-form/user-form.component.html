@@ -12,7 +12,7 @@
             <!-- hidden che passa l'id del form -->
             <input type="text" #nameForm="ngModel" [(ngModel)]="user.name" id="name" name="name" class="form-control"
                 placeholder="User name" required minlength="2">
-            @if(nameForm.invalid && (nameForm.dirty || nameForm.touched)){
+            @if(nameForm.invalid &&  nameForm.touched){
             <div class="alert alert-danger">
                 <!--{{nameForm.errors | json}}-->
                 @if(nameForm.errors?.['required']){
@@ -28,7 +28,7 @@
             <label for="lastName" class="form-label">Last Name</label>
             <input type="text" #lastNameForm="ngModel" [(ngModel)]="user.lastName" id="lastName" name="lastName"
                 class="form-control" placeholder="User surname" required minlength="2">
-            @if(lastNameForm.invalid && (lastNameForm.dirty || lastNameForm.touched)) {
+            @if(lastNameForm.invalid &&  lastNameForm.touched) {
             <div class="alert alert-danger">
                 @if(lastNameForm.errors?.['required']){
                 <div>Last name is required.</div>
@@ -44,7 +44,7 @@
             <!-- in email non mettto minlenght ovviam ma direttiva email per verifica email di Angular -->
             <input type="email" #emailForm="ngModel" [(ngModel)]="user.email" id="email" name="email"
                 class="form-control" placeholder="johndoe@gmail.com" email required>
-            @if(emailForm.invalid && (emailForm.dirty || emailForm.touched)){
+            @if(emailForm.invalid &&  emailForm.touched){
             <div class="alert alert-danger">
                 <!--{{emailForm.errors | json}}-->
                 @if(emailForm.errors?.['required']){
@@ -63,7 +63,7 @@
                 class="form-control" placeholder="Fiscal code" required
                 pattern="^([A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST]{1}[0-9LMNPQRSTUV]{2}[A-Z]{1}[0-9LMNPQRSTUV]{3}[A-Z]{1})$|([0-9]{11})$"
                 (ngModelChange)="user.fiscalCode = ($event || '').toUpperCase()">
-            @if(fiscalCodeForm.invalid && (fiscalCodeForm.dirty || fiscalCodeForm.touched)){
+            @if(fiscalCodeForm.invalid &&  fiscalCodeForm.touched){
             <div class="alert alert-danger">
                 <!--{{fiscalCodeForm.errors | json}}-->
                 @if(fiscalCodeForm.errors?.['required']){
@@ -85,7 +85,7 @@
             <input type="text" #provinceForm="ngModel" [(ngModel)]="user.province" id="province" name="province"
                 class="form-control" placeholder="E.g. BO" maxlength="2" pattern="[A-Za-z]{2}"
                 (ngModelChange)="user.province = ($event || '').toUpperCase()">
-            @if(provinceForm.invalid && (provinceForm.dirty || provinceForm.touched)){
+            @if(provinceForm.invalid && provinceForm.touched){
             <div class="alert alert-danger">
                 Province code must be of 2 letters.
             </div>
