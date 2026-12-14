@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
     <div class="container navbar-container">
         <div class="d-flex flex-column">
             <span class="d-inline-flex align-items-baseline tw:gap-0 fs-1 tw:tracking-tight" style="line-height: 1;">
@@ -15,21 +15,21 @@
         </div>
         <!-- navbar-right mobile -->
         @if(isLoggedIn$ | async) {
-            <div class="d-inline-block d-xl-none ">
-                 @if(user){
+        <div class="d-inline-block d-xl-none ">
+            @if(user){
             <span class="bg-secondary">&nbsp; {{user.name | uppercase}} &nbsp;</span>
             }
             <a (click)="logout()" class="nav-link">
                 <i class="bi bi-arrow-bar-right"></i> Sign out
             </a>
-            </div>
+        </div>
         }
         @if(!(isLoggedIn$ | async)) {
-            <div class="d-inline-block d-xl-none ">
-            <a routerLink = "/login"  class="nav-link">
+        <div class="d-inline-block d-xl-none ">
+            <a routerLink="/login" class="nav-link">
                 <i class="bi bi-person"></i>
             </a>
-            </div>
+        </div>
         }
         <!--<a class="navbar-brand" href="#">UMS app</a>-->
         <!-- menu mobile <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
@@ -39,8 +39,14 @@
         <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav ms-auto mb-2 mb-md-0 gap-5  mr-md-4">
                 <!--<li class="nav-item">
-                    <a [routerLink]="['users']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
-                        class="nav-link" aria-current="page">Home</a>
+                    <a href="https://github.com/Luxxgit/ums-app#readme" target="_blank" rel="noopener noreferrer" class="readme-link"
+                    title="View documentation and source code on GitHub">
+                        About app<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+                        </svg>
+                    </a>
                 </li>-->
                 @if(isLoggedIn$ | async) {
                 <li class="nav-item">
@@ -82,3 +88,10 @@
         </div>
     </div>
 </nav>
+<div class="infoapp">
+  <p class="p-infoapp small"><a href="https://github.com/Luxxgit/ums-app#readme" target="_blank" rel="noopener noreferrer"
+    class="infoapp-link text-white" title="View documentation and source code on GitHub">
+    <i class="bi bi-info-circle"></i><span class="about-app d-none d-xl-inline">About app</span><i class="bi bi-arrow-up-right d-none d-xl-inline"></i>
+  </a>
+  </p>
+</div>
