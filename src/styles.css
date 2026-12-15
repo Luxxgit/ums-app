@@ -24,7 +24,6 @@ html, body {
   margin: 0 auto;
 }
 .container.navbar-container {
-  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
   padding-bottom: 1.2rem;
   padding-top:1.2rem;
 }
@@ -32,6 +31,10 @@ app-root {
   display: flex;
   flex-direction: column;
   flex-grow:1;
+}
+app-navbar {
+  display: block;
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
 }
 app-footer {
   display: flex;
