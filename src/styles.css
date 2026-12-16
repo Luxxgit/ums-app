@@ -51,7 +51,7 @@ a {
 }
 a:hover {cursor:pointer;}
 .fs-1 {font-size:2rem!important; letter-spacing: 0px;}
-.payoff {letter-spacing: 0.6px;color: #a5b0b9; padding-top: 0;}
+.payoff {letter-spacing: 0.2px;color: #a5b0b9; padding-top: 3px;}
 .logo-ums {line-height: 1;}
 /*************images****************/
 .img-logotipo {max-height:46px;}
